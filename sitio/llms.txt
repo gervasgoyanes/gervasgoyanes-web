@@ -1,0 +1,40 @@
+# Biblioteca Gervas Goyanes
+
+> Los clásicos de la literatura, para los jóvenes de hoy. Cada obra en tres versiones: el original, una traducción fiel y una versión en el español de hoy, con cada decisión explicada. Sin coste y sin registro. Licencia CC BY-NC-ND 4.0.
+
+## Apología de Sócrates (Platón)
+
+- [1. Introducción](https://gervasgoyanes.com/biblioteca/apologia/1/): texto en https://gervasgoyanes.com/biblioteca/apologia/1/texto.txt
+- [2. Los dos tipos de acusadores](https://gervasgoyanes.com/biblioteca/apologia/2/): texto en https://gervasgoyanes.com/biblioteca/apologia/2/texto.txt
+- [3. La vieja acusación y Aristófanes](https://gervasgoyanes.com/biblioteca/apologia/3/): texto en https://gervasgoyanes.com/biblioteca/apologia/3/texto.txt
+- [4. No cobro por enseñar](https://gervasgoyanes.com/biblioteca/apologia/4/): texto en https://gervasgoyanes.com/biblioteca/apologia/4/texto.txt
+- [5. La sabiduría humana y el oráculo](https://gervasgoyanes.com/biblioteca/apologia/5/): texto en https://gervasgoyanes.com/biblioteca/apologia/5/texto.txt
+- [6. El oráculo y el político](https://gervasgoyanes.com/biblioteca/apologia/6/): texto en https://gervasgoyanes.com/biblioteca/apologia/6/texto.txt
+- [7. El recorrido: los poetas](https://gervasgoyanes.com/biblioteca/apologia/7/): texto en https://gervasgoyanes.com/biblioteca/apologia/7/texto.txt
+- [8. Los artesanos y lo que quería decir el dios](https://gervasgoyanes.com/biblioteca/apologia/8/): texto en https://gervasgoyanes.com/biblioteca/apologia/8/texto.txt
+- [9. Los jóvenes que me imitan y los tres acusadores](https://gervasgoyanes.com/biblioteca/apologia/9/): texto en https://gervasgoyanes.com/biblioteca/apologia/9/texto.txt
+- [10. La acusación de Meleto: ¿quién hace mejores a los jóvenes?](https://gervasgoyanes.com/biblioteca/apologia/10/): texto en https://gervasgoyanes.com/biblioteca/apologia/10/texto.txt
+- [11. Nadie hace daño a propósito a los que tiene cerca](https://gervasgoyanes.com/biblioteca/apologia/11/): texto en https://gervasgoyanes.com/biblioteca/apologia/11/texto.txt
+- [12. «No crees en ningún dios»: Anaxágoras y el enigma de Meleto](https://gervasgoyanes.com/biblioteca/apologia/12/): texto en https://gervasgoyanes.com/biblioteca/apologia/12/texto.txt
+- [13. Quien cree en cosas divinas cree en divinidades](https://gervasgoyanes.com/biblioteca/apologia/13/): texto en https://gervasgoyanes.com/biblioteca/apologia/13/texto.txt
+- [14. Lo que de verdad me condenará: el ejemplo del hijo de Tetis](https://gervasgoyanes.com/biblioteca/apologia/14/): texto en https://gervasgoyanes.com/biblioteca/apologia/14/texto.txt
+- [15. No abandonar el puesto: temer la muerte es creerse sabio](https://gervasgoyanes.com/biblioteca/apologia/15/): texto en https://gervasgoyanes.com/biblioteca/apologia/15/texto.txt
+- [16. Obedeceré al dios antes que a vosotros](https://gervasgoyanes.com/biblioteca/apologia/16/): texto en https://gervasgoyanes.com/biblioteca/apologia/16/texto.txt
+- [17. El tábano que el dios ha puesto junto a la ciudad](https://gervasgoyanes.com/biblioteca/apologia/17/): texto en https://gervasgoyanes.com/biblioteca/apologia/17/texto.txt
+- [18. Por qué no me meto en política: la voz que me lo impide](https://gervasgoyanes.com/biblioteca/apologia/18/): texto en https://gervasgoyanes.com/biblioteca/apologia/18/texto.txt
+- [19. Dos pruebas con hechos: los generales de las Arginusas y León de Salamina](https://gervasgoyanes.com/biblioteca/apologia/19/): texto en https://gervasgoyanes.com/biblioteca/apologia/19/texto.txt
+- [20. Nunca he sido maestro de nadie: que hablen los que están aquí](https://gervasgoyanes.com/biblioteca/apologia/20/): texto en https://gervasgoyanes.com/biblioteca/apologia/20/texto.txt
+- [21. No os suplicaré: el juez ha jurado juzgar según las leyes](https://gervasgoyanes.com/biblioteca/apologia/21/): texto en https://gervasgoyanes.com/biblioteca/apologia/21/texto.txt
+- [22. El veredicto: esperaba la condena, no tan pocos votos](https://gervasgoyanes.com/biblioteca/apologia/22/): texto en https://gervasgoyanes.com/biblioteca/apologia/22/texto.txt
+- [23. Lo que merezco: comer en el Pritaneo](https://gervasgoyanes.com/biblioteca/apologia/23/): texto en https://gervasgoyanes.com/biblioteca/apologia/23/texto.txt
+- [24. Ni cárcel, ni multa, ni destierro](https://gervasgoyanes.com/biblioteca/apologia/24/): texto en https://gervasgoyanes.com/biblioteca/apologia/24/texto.txt
+- [25. Una vida sin examen no es vida para un hombre; treinta minas](https://gervasgoyanes.com/biblioteca/apologia/25/): texto en https://gervasgoyanes.com/biblioteca/apologia/25/texto.txt
+- [26. A los que me han condenado: no me han faltado palabras, sino desvergüenza](https://gervasgoyanes.com/biblioteca/apologia/26/): texto en https://gervasgoyanes.com/biblioteca/apologia/26/texto.txt
+- [27. Una profecía: vendrán otros a pediros cuentas](https://gervasgoyanes.com/biblioteca/apologia/27/): texto en https://gervasgoyanes.com/biblioteca/apologia/27/texto.txt
+- [28. A los que me han absuelto: la señal divina no me ha frenado](https://gervasgoyanes.com/biblioteca/apologia/28/): texto en https://gervasgoyanes.com/biblioteca/apologia/28/texto.txt
+- [29. La muerte: o un sueño sin sueños, o un viaje](https://gervasgoyanes.com/biblioteca/apologia/29/): texto en https://gervasgoyanes.com/biblioteca/apologia/29/texto.txt
+- [30. Al hombre bueno no le puede pasar nada malo](https://gervasgoyanes.com/biblioteca/apologia/30/): texto en https://gervasgoyanes.com/biblioteca/apologia/30/texto.txt
+
+## Sobre el proyecto
+
+- [Biblioteca](https://gervasgoyanes.com/biblioteca/): la web, con las tres versiones de cada parte

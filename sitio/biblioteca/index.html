@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zQHeVMQeGtI9V8StJUVdPVPJgfLBvYluvJnPvpZxyxU=' 'sha256-Hri0sxMgtlTz4fKs1LzCN+CeJ7x0BuITGmtArxQMiqU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca Gervas Goyanes</title>
+<link rel="preload" href="letras/pagella-regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="letras/pagella-italic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="letras/griego-regular.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Clásicos en el español de hoy, con el original al lado y cada decisión a la vista.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Biblioteca Gervas Goyanes"><meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Biblioteca Gervas Goyanes"><meta property="og:description" content="Los clásicos de la literatura, para los jóvenes de hoy.">
+<link rel="canonical" href="https://gervasgoyanes.com/biblioteca/"><meta property="og:url" content="https://gervasgoyanes.com/biblioteca/"><meta property="og:image" content="https://gervasgoyanes.com/biblioteca/compartir.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Biblioteca Gervas Goyanes. Que las ideas no mueran.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#f6f1e6"><link rel="apple-touch-icon" href="icono-192.png">
+<style>
+@font-face{font-family:Pagella;src:url(letras/pagella-regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Pagella;src:url(letras/pagella-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Pagella;src:url(letras/pagella-bold.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:Griego;src:url(letras/griego-regular.woff2) format("woff2");font-style:normal;unicode-range:U+0300-036F,U+0370-03FF,U+1F00-1FFF}
+@font-face{font-family:Griego;src:url(letras/griego-italic.woff2) format("woff2");font-style:italic;unicode-range:U+0300-036F,U+0370-03FF,U+1F00-1FFF}
+:root{color-scheme:light;
+  --papel:#f6f1e6;--tinta:#26221c;--gris:#746b5e;--filete:#ddd4c3;--velo:#efe8da;--escala:1;
+  --e1:5px;--e2:8px;--e3:13px;--e4:21px;--e5:34px;--e6:55px;--e7:89px;--e8:144px;
+  --f-eti:13px;--f-menor:17px;--f-texto:21px;--f-sub:34px;--f-tit:55px;
+  --columna:610px;--lateral:233px;--ancho:987px
+}
+
+:root[data-tema="noche"]{color-scheme:dark;--papel:#1c1a16;--tinta:#e6dfd1;--gris:#a39a8a;--filete:#3a352d;--velo:#25221d}
+:root[data-tema="noche"] .emblema,:root[data-tema="noche"] .rosa img{filter:invert(.88) sepia(.2)}
+body{transition:background-color .3s ease,color .3s ease}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:var(--f-texto)/1.618 Griego,Pagella,"Palatino Linotype",Palatino,serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-kerning:normal}
+[lang=grc],.grc{font-family:Griego,Pagella,serif}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-color:var(--gris)}
+a:hover{text-decoration-color:var(--tinta)}
+:focus-visible{outline:1px solid var(--tinta);outline-offset:4px}
+h1,h2,h3{font-weight:400;margin:0;text-wrap:balance}
+p{margin:0}
+.versal{font-size:var(--f-eti);letter-spacing:.3em;text-transform:uppercase;line-height:1.618}
+.eti{font-size:var(--f-eti);letter-spacing:.3em;text-transform:uppercase;color:var(--gris);line-height:1.618}
+.eti a{text-decoration:none}
+.gris{color:var(--gris)}
+.centro{text-align:center}
+
+
+
+.sitio{text-align:center;padding:var(--e6) var(--e4) var(--e5)}
+.sitio .marca{font-size:var(--f-eti);letter-spacing:.3em;text-transform:uppercase;text-decoration:none;display:inline-block;margin-bottom:var(--e3)}
+.sitio nav{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--e2) var(--e5)}
+.sitio nav a{font-size:var(--f-eti);letter-spacing:.3em;text-transform:uppercase;text-decoration:none;color:var(--gris);padding-bottom:var(--e1);border-bottom:1px solid transparent}
+.sitio nav a.activo{color:var(--tinta);border-color:var(--tinta)}
+main{max-width:calc(var(--ancho) + 2 * var(--e4));margin:0 auto;padding:0 var(--e4) var(--e8)}
+footer{text-align:center;padding:var(--e6) var(--e4) var(--e7);color:var(--gris);font-size:var(--f-eti);letter-spacing:.3em;text-transform:uppercase}
+footer .apoyar{display:inline-block;margin-top:var(--e4);color:var(--gris);text-decoration:none;border-bottom:1px solid var(--filete);padding-bottom:var(--e1)}
+footer .licencia{max-width:377px;margin:var(--e5) auto 0;letter-spacing:0;text-transform:none;line-height:1.618}
+footer .licencia a{color:var(--gris);white-space:nowrap}
+footer .sep-pie{color:var(--filete);margin:0 var(--e2)}
+footer .legal{display:inline-block;margin-top:var(--e4);letter-spacing:0;text-transform:none;font-size:var(--f-eti);color:var(--gris);text-decoration:none;border-bottom:1px solid var(--filete)}
+footer .fino{display:block;width:var(--e7);height:1px;background:var(--filete);margin:0 auto var(--e5)}
+
+
+.mas{text-align:center;margin:var(--e5) 0 0;font-size:var(--f-eti);letter-spacing:.3em;text-transform:uppercase}
+.mas a{text-decoration:none;color:var(--gris);border-bottom:1px solid var(--filete);padding-bottom:var(--e1)}
+.coleccion{margin:0 auto;text-align:center}
+.coleccion > .eti{margin-bottom:var(--e5)}
+.filtro{display:flex;justify-content:center;gap:var(--e5);margin:0 0 var(--e6)}
+.filtro button{font:inherit;font-size:var(--f-eti);letter-spacing:.3em;text-transform:uppercase;background:none;border:0;border-bottom:1px solid transparent;color:var(--gris);padding:0 0 var(--e1);cursor:pointer}
+.filtro button[aria-pressed=true]{color:var(--tinta);border-color:var(--tinta)}
+.estante{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--e6) var(--e5)}
+.ficha{width:233px;text-decoration:none;display:block}
+div.ficha.proxima{cursor:default}
+.ficha.proxima .meta b{color:var(--gris)}
+.ficha .meta{margin-top:var(--e4);line-height:1.272}
+.ficha .meta b{display:block;font-weight:400}
+.ficha .meta span{display:block;margin-top:var(--e2);font-size:var(--f-eti);letter-spacing:.3em;text-transform:uppercase;color:var(--gris)}
+
+
+.cubierta{display:block;width:100%;height:auto;aspect-ratio:2/3;background:var(--papel);box-shadow:0 1px 0 var(--filete),0 0 0 1px var(--filete);transition:transform .34s ease,box-shadow .34s ease}
+a:hover>.cubierta,a:focus-visible>.cubierta{transform:translateY(-3px);box-shadow:0 0 0 1px var(--filete),0 13px 34px rgba(38,34,28,.08)}
+.cubierta.vacia{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:61.8%;container-type:inline-size}
+.cubierta.vacia .a{font-size:5.4cqw;letter-spacing:.3em;text-transform:uppercase}
+.cubierta.vacia .t{font-size:8.9cqw;line-height:1.12;margin-top:2.8cqw;padding:0 8%}
+.retrato{display:block;width:100%;aspect-ratio:4/5;overflow:hidden;position:relative;background:#cfc7b9;box-shadow:0 0 0 1px var(--filete);transition:transform .34s ease,box-shadow .34s ease}
+.retrato img{display:block;width:100%;height:100%;object-fit:cover}
+a:hover>.retrato,a:focus-visible>.retrato{transform:translateY(-3px);box-shadow:0 0 0 1px var(--filete),0 13px 34px rgba(38,34,28,.08)}
+.retrato img.ref{position:absolute;inset:0;opacity:0;transition:opacity .89s ease}
+a:hover>.retrato img.ref,a:focus-visible>.retrato img.ref{opacity:1}
+
+
+.ficha-autor{display:grid;grid-template-columns:var(--lateral) minmax(0,var(--columna));justify-content:center;gap:var(--e8);align-items:start;padding:var(--e7) 0 0}
+.ficha-autor h1{font-size:var(--f-tit);line-height:1.12;margin:var(--e3) 0 var(--e3)}
+.ficha-autor .fechas{color:var(--gris);font-style:italic;margin-bottom:var(--e5)}
+.ficha-autor p+p{margin-top:var(--e4)}
+.pie-foto{font-size:var(--f-eti);line-height:1.618;color:var(--gris);font-style:italic;margin-top:var(--e3)}
+.comparar{position:relative;aspect-ratio:4/5;overflow:hidden;box-shadow:0 0 0 1px var(--filete);background:#cfc7b9;user-select:none}
+.comparar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.comparar img.encima{clip-path:inset(0 0 0 var(--x))}
+.comparar .linea{position:absolute;top:0;bottom:0;left:var(--x);width:1px;background:var(--papel);pointer-events:none}
+.comparar .et{position:absolute;bottom:var(--e3);font-size:var(--f-eti);letter-spacing:.3em;text-transform:uppercase;color:var(--papel);text-shadow:0 1px 3px rgba(0,0,0,.55);pointer-events:none}
+.comparar .izq{left:var(--e3)}.comparar .der{right:var(--e3)}
+.comparar input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.comparar:has(input:focus-visible){outline:1px solid var(--tinta);outline-offset:4px}
+.seccion{margin-top:var(--e8);text-align:center}
+.seccion > .eti{margin-bottom:var(--e5)}
+.volver{display:inline-block;margin-top:var(--e5);font-size:var(--f-eti);letter-spacing:.3em;text-transform:uppercase;color:var(--gris);text-decoration:none}
+
+
+
+.cabecera{text-align:center;padding:var(--e5) 0 var(--e4)}
+.cabecera h1{font-size:var(--f-sub);line-height:1.12;margin:var(--e2) 0 0}
+.cabecera p.sub{display:none}
+nav.obra{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--e2) var(--e5);padding:var(--e4) 0;border-top:1px solid var(--filete);border-bottom:1px solid var(--filete);margin:var(--e4) 0 var(--e6);position:sticky;top:0;background:var(--papel);z-index:5}
+nav.obra a{font-size:var(--f-eti);letter-spacing:.3em;text-transform:uppercase;text-decoration:none;color:var(--gris);padding-bottom:var(--e1);border-bottom:1px solid transparent}
+nav.obra a.activo{color:var(--tinta);border-color:var(--tinta)}
+.dos{display:grid;grid-template-columns:var(--lateral) minmax(0,var(--columna));justify-content:center;gap:var(--e8);align-items:start}
+.indice{position:sticky;top:var(--e7);max-height:calc(100vh - var(--e8));overflow:auto;font-size:var(--f-eti);line-height:1.618;padding-right:var(--e2)}
+.indice ol{list-style:none;margin:var(--e3) 0 0;padding:0}
+.indice li a{display:grid;grid-template-columns:var(--e5) 1fr;text-decoration:none;color:var(--gris);padding:var(--e1) 0}
+.indice li a.activo{color:var(--tinta)}
+.indice select{display:none;width:100%;font:inherit;font-size:var(--f-eti);padding:var(--e2);background:var(--papel);border:1px solid var(--filete);color:var(--tinta)}
+.lectura{max-width:var(--columna)}
+.parte{margin:0 0 var(--e7);scroll-margin-top:var(--e7)}
+.parte h2{font-size:var(--f-sub);line-height:1.272;margin:var(--e2) 0 var(--e5)}
+.parte p+p{text-indent:1.618em}
+.sugerir{margin-top:var(--e5)!important;text-indent:0!important;font-size:var(--f-eti);letter-spacing:.3em;text-transform:uppercase}
+.sugerir a{color:var(--gris);text-decoration:none;border-bottom:1px solid var(--filete);padding-bottom:var(--e1)}
+.versiones{display:flex;gap:var(--e5);margin:0 0 var(--e5);flex-wrap:wrap}
+.versiones button{font:inherit;font-size:var(--f-eti);letter-spacing:.3em;text-transform:uppercase;background:none;border:0;border-bottom:1px solid transparent;color:var(--gris);padding:0 0 var(--e1);cursor:pointer}
+.versiones button[aria-pressed=true]{color:var(--tinta);border-color:var(--tinta)}
+details{border-top:1px solid var(--filete);padding:var(--e3) 0}
+details:last-of-type{border-bottom:1px solid var(--filete)}
+summary{cursor:pointer;list-style:none;display:flex;gap:var(--e3);align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";width:var(--e4);flex:none;color:var(--gris)}
+details[open]>summary::before{content:"−"}
+.cont{font-size:var(--f-menor);line-height:1.618;padding:var(--e3) 0 var(--e2) var(--e5);overflow-x:auto}
+.cont p,.cont ul,.cont ol{margin:0 0 var(--e3)}
+.cont ul,.cont ol{padding-left:var(--e4)}
+.cont li+li{margin-top:var(--e2)}
+.cont table{border-collapse:collapse;width:100%;font-size:var(--f-eti);line-height:1.5}
+.cont th,.cont td{border-bottom:1px solid var(--filete);padding:var(--e2) var(--e3) var(--e2) 0;text-align:left;vertical-align:top}
+.cont th{font-weight:400;color:var(--gris);letter-spacing:.06em}
+.cont h3{font-size:var(--f-texto);margin:var(--e5) 0 var(--e3)}
+.prosa{max-width:var(--columna);margin:0 auto}
+.prosa > p+p{margin-top:var(--e4)}
+.descargas{text-align:center;max-width:var(--columna);margin:0 auto}
+.descargas .ficha{margin:0 auto var(--e5)}
+.boton{display:inline-block;font-size:var(--f-eti);letter-spacing:.3em;text-transform:uppercase;text-decoration:none;border:1px solid var(--tinta);padding:var(--e3) var(--e5);transition:background .34s ease,color .34s ease}
+.boton:hover{background:var(--tinta);color:var(--papel)}
+.parte .eti,.parte .guia{text-indent:0}
+.guia{color:var(--gris);font-style:italic;margin:0 0 var(--e5)!important;text-indent:0!important}
+.pasos{display:flex;justify-content:space-between;gap:var(--e5);margin-top:var(--e6);padding-top:var(--e4);border-top:1px solid var(--filete);font-size:var(--f-eti);line-height:1.618}
+
+.pasos a{display:flex;flex-direction:column;gap:var(--e1);padding:var(--e2) 0;text-decoration:none;color:var(--gris);max-width:45%}
+.pasos a:last-child{text-align:right;align-items:flex-end}
+.pasos a > span:last-child{font-size:var(--f-menor);line-height:1.4;color:var(--tinta);border-bottom:1px solid transparent;transition:border-color .2s ease}
+.pasos a:hover > span:last-child{border-color:var(--filete)}
+.descargas .nota{color:var(--gris);margin-top:var(--e5)}
+.botones{display:flex;justify-content:center;gap:var(--e4)}
+
+
+.texto-largo{max-width:var(--columna);margin:0 auto;padding:var(--e7) 0 0}
+.texto-largo h1{font-size:var(--f-tit);line-height:1.12;text-align:center;margin:var(--e3) 0 var(--e6)}
+.texto-largo h2{font-size:var(--f-sub);line-height:1.272;margin:var(--e6) 0 var(--e4)}
+.texto-largo p+p{margin-top:var(--e4)}
+.texto-largo .ideas{margin:var(--e3) 0 var(--e4);padding-left:1.1em}
+.texto-largo .ideas li{margin-bottom:var(--e2);-webkit-hyphens:auto;hyphens:auto;text-wrap:pretty}
+.cita{font-style:italic;font-size:var(--f-sub);line-height:1.272;text-align:center;margin:0 auto var(--e6)!important;max-width:21em}
+.foto-yo{width:233px;max-width:61.8%;margin:0 auto var(--e6)}
+.foto-yo .retrato{background:none;box-shadow:none}
+.cita span{display:block;margin-top:var(--e4);font-style:normal;font-size:var(--f-eti);letter-spacing:.3em;text-transform:uppercase;color:var(--gris)}
+.pendiente{border:1px dashed var(--filete);padding:var(--e4);color:var(--gris)}
+form.sug{display:grid;gap:var(--e5);margin-top:var(--e6)}
+form.sug label{display:grid;gap:var(--e2);font-size:var(--f-eti);letter-spacing:.3em;text-transform:uppercase;color:var(--gris)}
+form.sug label span{letter-spacing:.06em;text-transform:none}
+form.sug input,form.sug select,form.sug textarea{font:inherit;font-size:var(--f-texto);letter-spacing:0;text-transform:none;background:transparent;border:0;border-bottom:1px solid var(--filete);color:var(--tinta);padding:var(--e2) 0;border-radius:0}
+form.sug textarea{resize:vertical;line-height:1.618;border:1px solid var(--filete);padding:var(--e3)}
+form.sug button{justify-self:center;font:inherit;font-size:var(--f-eti);letter-spacing:.3em;text-transform:uppercase;background:var(--tinta);color:var(--papel);border:0;padding:var(--e3) var(--e5);cursor:pointer}
+form.sug .hecho{text-align:center;color:var(--gris)}
+
+@media (max-width:900px){
+  :root{--f-texto:19px;--f-sub:28px;--f-tit:42px}
+  .dos,.ficha-autor{grid-template-columns:1fr;gap:var(--e5)}
+  .ficha-autor{justify-items:center;text-align:center}
+  .ficha-autor > div{max-width:var(--columna)}
+  .ficha-autor .retrato-grande,.ficha-autor .ficha{width:233px}
+  .indice{position:static;max-height:none;padding:0}
+  .indice ol{display:none}.indice select{display:block}
+  nav.obra{gap:var(--e3) var(--e4);padding:var(--e3) 0;position:static}
+  nav.obra a{white-space:nowrap;flex:none;letter-spacing:.2em}
+  .versiones{gap:var(--e3) var(--e4)}
+  .versiones button{letter-spacing:.2em;white-space:nowrap}
+  .sitio nav{gap:var(--e2) var(--e4)}
+}
+
+.sitio .menu{display:none}
+.elegir{display:none}
+.barra,.capa,.profundo,.obras-movil{display:none}
+body[data-pagina="inicio"] .sitio .marca{display:none}
+
+.portal{text-align:center;padding:var(--e7) 0 var(--e6)}
+.portal .firma{font-style:italic;font-size:var(--f-sub);line-height:1.272;color:var(--gris);margin:0}
+.portal .nombre{font-size:var(--f-tit);line-height:1.12;margin:0 0 var(--e3);text-wrap:balance}
+.portal .lema-entrada{font-size:var(--f-sub);line-height:1.272;color:var(--gris);max-width:21em;text-wrap:balance;margin:0 auto}
+.bloque{max-width:var(--columna);margin:0 auto;padding:var(--e6) 0 0}
+.bloque.ancho{max-width:var(--ancho)}
+.bloque.ancho .destacado{max-width:21em;margin-left:auto;margin-right:auto}
+.bloque.ancho .mas{margin-top:var(--e5)}
+.bloque p + p{margin-top:var(--e4)}
+.muestra{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--e5);border-top:1px solid var(--filete);border-bottom:1px solid var(--filete);padding:var(--e4) 0;margin-top:var(--e3)}
+.muestra .eti{margin:0 0 var(--e2)}
+.muestra p:not(.eti){margin:0;line-height:1.5}
+.destacado{font-size:var(--f-sub);line-height:1.272;text-align:center;text-wrap:balance;margin-bottom:var(--e4)}
+.bloque p.destacado + p{margin-top:0}
+
+.bloque.quien{max-width:var(--ancho);display:grid;grid-template-columns:var(--lateral) minmax(0,var(--columna));column-gap:var(--e8);align-items:start}
+.quien .retrato{width:var(--lateral);margin:0;grid-row:span 3}
+.quien p{grid-column:2}
+.quien p.destacado{margin:var(--e4) 0 0;text-align:left}
+.texto-largo .muestra{grid-template-columns:1fr;gap:var(--e3);margin:var(--e2) 0 var(--e4)}
+.presenta{text-align:center}
+.presenta p:not(.destacado){text-align:left}
+.opciones{max-width:var(--ancho);margin:var(--e6) auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--e5);border-top:1px solid var(--filete);padding-top:var(--e5)}
+.opciones > a,.opciones > div{display:flex;flex-direction:column;gap:var(--e3);text-decoration:none;color:var(--tinta)}
+.camino-obras a{text-decoration:none}
+.camino-obras a:not(.eti){color:inherit}
+.camino-obras .tapa{display:block;transition:transform .35s ease}
+.camino-obras .tapa:hover,.camino-obras .tapa:focus-visible{transform:translateY(-3px)}
+.opciones a > span:nth-child(2){color:var(--gris);line-height:1.5}
+.opciones .ir{font-size:var(--f-eti);letter-spacing:.3em;text-transform:uppercase;align-self:flex-start;border-bottom:1px solid var(--filete);padding-bottom:var(--e1)}
+.opciones > a:hover .ir,.camino-obras .ir:hover{border-color:var(--tinta)}
+.titulo-obras{font-size:var(--f-sub);font-weight:400;text-align:center;margin:var(--e6) 0 var(--e4)}
+@media (max-width:640px){
+  .sitio{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:var(--e4)}
+  .sitio .marca{margin:0;white-space:nowrap;letter-spacing:.2em}
+  .texto-largo > .eti.centro{display:none}
+  .sitio .menu{display:block;font:inherit;font-size:var(--f-eti);letter-spacing:.2em;text-transform:uppercase;background:none;border:0;color:var(--tinta);padding:var(--e3) 0 var(--e3) var(--e4);margin:calc(-1 * var(--e3)) 0;cursor:pointer}
+  .sitio nav{display:none}
+  .sitio.abierto nav{display:flex;position:fixed;inset:0;z-index:20;background:var(--papel);flex-direction:column;align-items:center;justify-content:flex-start;gap:var(--e5);padding-top:38.2vh}
+  .sitio.abierto .marca,.sitio.abierto .menu{position:relative;z-index:21}
+  .sitio.abierto nav a{padding:var(--e2) 0}
+  .cabecera{padding:var(--e5) 0 var(--e4)}
+  .cabecera h1{font-size:var(--f-sub);margin:var(--e2) 0 0}
+  .cabecera p.sub{display:none}
+  nav.obra,.versiones{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  nav.obra::-webkit-scrollbar,.versiones::-webkit-scrollbar{display:none}
+  nav.obra,.versiones{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - var(--e5)),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - var(--e5)),transparent);padding-right:var(--e6)}
+  nav.obra{position:sticky;top:0;margin:0 calc(-1 * var(--e4)) var(--e5);padding:var(--e3) var(--e6) var(--e3) var(--e4);gap:var(--e4)}
+  nav.obra a,.versiones button{flex:none}
+  .indice .eti{display:none}
+  .indice select{font-size:var(--f-menor);border:0;border-bottom:1px solid var(--filete);padding:var(--e2) 0;background:transparent;text-overflow:ellipsis}
+  .ficha-autor,.texto-largo{padding-top:var(--e5)}
+  
+  nav.obra,.versiones{display:none}  
+  .elegir{display:block;-webkit-appearance:none;appearance:none;font:inherit;font-size:var(--f-eti);letter-spacing:.2em;text-transform:uppercase;color:var(--tinta);background:transparent no-repeat right center/var(--e3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 8'%3E%3Cpath d='M1 1l5.5 5.5L12 1' fill='none' stroke='%23746b5e'/%3E%3C/svg%3E");border:0;border-radius:0;padding:var(--e2) var(--e5) var(--e2) 0;cursor:pointer}
+  .pest-movil{width:max-content;max-width:100%;margin:var(--e3) auto var(--e5);padding-right:var(--e4)}
+  .ver-movil{width:max-content;max-width:100%;margin:0 0 var(--e5);padding-right:var(--e4)}
+  .indice select{-webkit-appearance:none;appearance:none;background:transparent no-repeat right center/var(--e3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 8'%3E%3Cpath d='M1 1l5.5 5.5L12 1' fill='none' stroke='%23746b5e'/%3E%3C/svg%3E");padding-right:var(--e5);border-radius:0}
+  .cabecera{padding-bottom:0}
+  
+  .pest-movil,.indice{display:none}
+  .barra{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;background:var(--papel);margin:var(--e4) calc(-1 * var(--e4)) var(--e5);padding:var(--e3) var(--e4);border-top:1px solid var(--filete);border-bottom:1px solid var(--filete);font-size:var(--f-eti);letter-spacing:.2em;text-transform:uppercase}
+  .barra .donde{color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .abrir-indice,.cerrar-indice{font:inherit;font-size:var(--f-eti);letter-spacing:.2em;text-transform:uppercase;background:none;border:0;color:var(--tinta);padding:var(--e2) 0 var(--e2) var(--e4);margin:calc(-1 * var(--e2)) 0;cursor:pointer;flex:none}
+  .capa:not([hidden]){display:block;position:fixed;inset:0;z-index:30;background:var(--papel);overflow-y:auto;padding:0 var(--e4) var(--e6)}
+  .capa-cabeza{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--papel);padding:var(--e3) 0;border-bottom:1px solid var(--filete)}
+  .capa-cabeza .eti{color:var(--tinta)}
+  .capa-secciones{display:flex;flex-direction:column;gap:var(--e3);padding:var(--e5) 0 var(--e4)}
+  .capa-secciones a{font-size:var(--f-eti);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--gris)}
+  .capa-secciones a.activo{color:var(--tinta)}
+  .capa-titulo{padding-top:var(--e4);border-top:1px solid var(--filete);margin-bottom:var(--e3)}
+  .capa-partes{list-style:none;margin:0;padding:0}
+  .capa-partes a{display:grid;grid-template-columns:var(--e5) 1fr;padding:var(--e2) 0;text-decoration:none;color:var(--gris);font-size:var(--f-menor);line-height:1.4}
+  .capa-partes a.activo{color:var(--tinta)}
+  .profundo{display:flex;gap:var(--e4);margin-top:var(--e4)!important;text-indent:0!important;font-size:var(--f-eti);letter-spacing:.2em;text-transform:uppercase}
+  .profundo a{color:var(--gris);text-decoration:none;border-bottom:1px solid var(--filete);padding-bottom:var(--e1)}
+  body[data-pagina="inicio"] .sitio .marca{display:inline-block;visibility:hidden}
+  
+  .portal{padding:var(--e3) 0 0}
+  .entrada .bloque.presenta{padding-top:var(--e5)}
+  .presenta .destacado{max-width:15em;margin:0 auto var(--e5)}
+  body[data-pagina="inicio"] #app{display:flex;flex-direction:column}
+  body[data-pagina="inicio"] .entrada{display:contents}
+  body[data-pagina="inicio"] .portal{order:1}
+  body[data-pagina="inicio"] .presenta{order:2}
+  body[data-pagina="inicio"] .opciones{order:3}
+  .opciones{border-top:1px solid var(--filete)}
+  .portal .nombre{font-size:27px;line-height:1.15;margin-bottom:var(--e2)}
+  .portal .firma,.portal .lema-entrada{font-size:var(--f-menor)}
+  .bloque{padding-top:var(--e5)}
+  .bloque.ancho .mas{margin-top:var(--e4)}
+  .muestra{grid-template-columns:1fr;gap:var(--e3);padding:var(--e4) 0}
+  .muestra .eti{margin-bottom:var(--e1)}
+  .destacado{margin-bottom:var(--e4)}
+  .bloque.quien{display:block}
+  .quien .retrato{width:89px;margin:0 auto var(--e4)}
+  .quien p.destacado{margin-top:var(--e4);text-align:center}
+  .opciones{grid-template-columns:1fr;gap:0;margin-top:0;padding-top:0}
+  .opciones > a,.opciones > div{gap:var(--e2);padding:var(--e4) 0;border-bottom:1px solid var(--filete)}
+  .opciones .ir{letter-spacing:.2em}
+  .titulo-obras{margin:var(--e5) 0 var(--e4)}
+  .obras-movil{display:block;text-align:center;margin:0}
+  footer{padding:var(--e6) var(--e4) var(--e6)}
+  footer .sep{display:none}
+  footer .ed{display:block;margin-top:var(--e2)}
+  .obras-movil .ficha{width:144px;margin:0 auto var(--e4)}
+  
+  :root{--f-eti:10px;--f-menor:13px;--f-texto:15px;--f-sub:17px;--f-tit:21px}
+  body{line-height:1.6}
+  main{padding:0 var(--e4) var(--e6)}
+  .sitio{padding:var(--e3) var(--e4)}
+  .sitio .menu{padding:var(--e3) 0 var(--e3) var(--e4)}
+  .ficha-autor > div > p:not(.eti):not(.fechas){text-align:left}
+  .filtro{margin-bottom:var(--e5)}
+  .coleccion{margin-bottom:var(--e6)}
+  .ficha,.ficha-autor .retrato-grande,.ficha-autor .ficha{width:144px}
+  .descargas .ficha{width:233px}
+  .foto-yo{width:144px;margin-bottom:var(--e5)}
+  .ficha-autor,.texto-largo{padding-top:var(--e4)}
+  .texto-largo h1{margin:0 0 var(--e5)}
+  .texto-largo h2{margin:var(--e5) 0 var(--e3)}
+  .texto-largo p+p,.prosa > p+p,.ficha-autor p+p{margin-top:var(--e3)}
+  .cita{margin-bottom:var(--e5)!important}
+  .seccion{margin-top:var(--e6)}
+  .cabecera{padding-top:var(--e4)}
+  .cabecera h1{font-size:var(--f-tit)}
+  .pest-movil{margin:var(--e2) auto var(--e4)}
+  .ver-movil,.parte h2{margin-bottom:var(--e4)}
+  .indice{margin-bottom:var(--e2)}
+  .parte{margin-bottom:var(--e6)}
+  .pasos{margin-top:var(--e5)}
+  .sugerir{margin-top:var(--e4)!important}
+  details{padding:var(--e2) 0}
+  .cont{padding:var(--e2) 0 var(--e2) var(--e4)}
+  footer{padding:var(--e5) var(--e4) var(--e6)}
+  footer .fino{margin-bottom:var(--e4)}
+  footer .licencia{margin-top:var(--e4)}
+  .boton{padding:var(--e3) var(--e4)}
+  .parte h2{margin-bottom:var(--e4)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.portal .nombre.lockup{margin:0 0 calc(var(--lk-g) + var(--lk-db))}
+.lockup .lk-arriba{display:block;font-size:var(--lk-f);letter-spacing:var(--lk-ls);text-transform:uppercase;line-height:1;padding-left:var(--lk-ls);margin:0 0 calc(var(--lk-g) + var(--lk-da))}
+.lockup .lk-fila{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:calc(var(--lk-g) + var(--lk-dh));font-size:var(--lk-f);letter-spacing:var(--lk-ls);text-transform:uppercase;line-height:1}
+.lockup .lk-fila>span{display:block;transform:translateY(.22em)}
+.lockup .lk-fila>span:first-child{text-align:right;margin-right:calc(-1 * var(--lk-ls))}
+.lockup .lk-fila>span:last-child{text-align:left}
+.portal .lockup .emblema{display:block;width:var(--lk-e);height:auto;margin:0}
+.portal .lockup{--lk-f:21px;--lk-ls:.42em;--lk-e:144px;--lk-g:34px;--lk-dh:-1.25px;--lk-da:-6.5px;--lk-db:-2.5px}
+@media(min-width:641px){.portal .firma{font-size:var(--f-texto)}}
+@media(max-width:640px){.portal .lockup{--lk-f:13px;--lk-e:89px;--lk-g:21px;--lk-dh:-0.75px;--lk-da:-4.5px;--lk-db:-2px} .lockup .lk-fila>span{transform:translate(.5px,.237em)}}
+
+@media(max-width:359px){.portal .lockup{--lk-ls:.32em;--lk-e:76px}}
+@media(max-width:640px){
+  .obra-texto > span:first-child{color:var(--gris);line-height:1.5}
+}
+@media(max-width:640px){
+  .opciones .eti,.opciones .ir{line-height:1}
+  .opciones > a,.opciones > div{gap:var(--e3)}
+  .opciones a > span:nth-child(2){line-height:1.5}
+}
+@media(max-width:640px){
+  .opciones > a,.opciones > div{gap:var(--e2)}
+  .entrada .bloque.presenta{padding-top:calc(var(--e5) - 3.5px)}
+  .presenta .destacado{margin-bottom:calc(var(--e5) - 2px)}
+  footer{padding-top:0}
+  footer .ed{margin-top:calc(var(--e3) - 6.5px)}
+  footer .apoyar{margin-top:calc(var(--e4) - 8px)}
+}
+@media(max-width:640px){
+  .ficha-autor .fechas{margin-bottom:var(--e4)}
+  .seccion{margin-top:calc(var(--e6) - 11px)}
+  .seccion > .eti{margin-bottom:var(--e4)}
+}
+footer .apoyar{display:table;margin-left:auto;margin-right:auto}
+@media(min-width:641px){main{padding-bottom:var(--e7)}}
+footer{padding-top:0}
+@media(min-width:641px){
+  .entrada .bloque.presenta{padding-top:0}
+  .entrada .portal{padding-bottom:calc(var(--e6) - 9px)}
+  .entrada .opciones{margin-top:calc(var(--e6) - 5px)}
+}
+.camino-obras .cubiertas{display:flex;gap:var(--e2);margin:var(--e2) 0;align-items:center}
+
+.camino-obras .carrusel{--tapa:89px;position:relative;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:var(--e2) calc(50% - var(--tapa) / 2);overscroll-behavior-x:contain}
+.camino-obras .carrusel::-webkit-scrollbar{display:none}
+.camino-obras .carrusel > *{flex:0 0 var(--tapa);scroll-snap-align:center;transform-origin:50% 50%;transition:transform .25s ease-out,opacity .25s ease-out}
+.camino-obras .carrusel .tapa:hover,.camino-obras .carrusel .tapa:focus-visible{transform:none}
+.camino-obras .flechas{display:flex;justify-content:center;gap:var(--e4);margin:0 0 var(--e2)}
+.camino-obras .flecha{background:none;border:0;padding:0 var(--e2);font:inherit;font-size:var(--f-sub);line-height:1;color:var(--gris);cursor:pointer}
+.camino-obras .flecha:hover,.camino-obras .flecha:focus-visible{color:var(--tinta)}
+@media(max-width:640px){.camino-obras .carrusel{--tapa:144px}}
+@media (prefers-reduced-motion:reduce){.camino-obras .carrusel > *{transition:none}}
+.camino-obras .cubierta{width:100%}
+.camino-obras .proxima{display:flex;flex-direction:column;gap:var(--e2)}
+.camino-obras .proxima small{font-size:var(--f-eti);letter-spacing:.2em;text-align:center;text-transform:uppercase;color:var(--gris)}
+
+.camino-obras .prox-nota{display:block;margin:0 0 var(--e3);font-size:var(--f-eti);letter-spacing:.2em;text-transform:uppercase;color:var(--gris);line-height:1.6}
+@media(min-width:641px){.opciones .ir{margin-top:auto}}
+
+.vitrina{--tapa:144px;width:100%;box-sizing:border-box;max-width:calc(3 * var(--tapa) + 2 * var(--e2));margin:var(--e5) auto 0;cursor:pointer;text-align:center}
+.vitrina .pista{position:relative;height:calc(var(--tapa) * 1.5 + 2 * var(--e2));overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none}
+.vitrina .pista:focus-visible{outline:1px solid var(--filete);outline-offset:var(--e1,3px)}
+.vitrina .tapa{position:absolute;top:var(--e2);left:calc(50% - var(--tapa) / 2);width:var(--tapa);transform-origin:50% 50%;text-decoration:none;will-change:transform,opacity;-webkit-tap-highlight-color:transparent}
+.vitrina .tapa img{pointer-events:none;-webkit-user-drag:none}
+.vitrina .cubierta{display:block;width:100%;height:auto}
+.vitrina .pie-vitrina{display:flex;justify-content:center;align-items:center;gap:var(--e3);margin:var(--e2) 0 0}
+.vitrina .flecha{background:none;border:0;padding:0 var(--e2);font:inherit;font-size:var(--f-sub);line-height:1;color:var(--gris);cursor:pointer}
+.vitrina .flecha:hover,.vitrina .flecha:focus-visible{color:var(--tinta)}
+.vitrina .estado{min-width:10em;font-size:var(--f-eti);letter-spacing:.2em;text-transform:uppercase;color:var(--gris);line-height:1}
+
+.vitrina .ir-obras{display:inline-block;margin:0 0 var(--e3);color:var(--gris);text-decoration:none}
+.vitrina .ir-obras:hover,.vitrina .ir-obras:focus-visible{color:var(--tinta)}
+.presenta .apoyo-portada p{text-wrap:balance}
+
+.opciones.par{grid-template-columns:repeat(2,1fr);max-width:var(--columna,610px);text-align:center}
+.opciones.par > a{align-items:center}
+.opciones.par .ir{align-self:center}
+
+@media(max-width:640px){.opciones.par{grid-template-columns:repeat(2,1fr)} .opciones.par .eti{letter-spacing:.2em} body[data-pagina="inicio"] .vitrina{order:4}}
+
+body[data-pagina="inicio"] .entrada .bloque.presenta{padding-top:0;margin-top:0}
+body[data-pagina="inicio"] .portal{padding-bottom:0}
+body[data-pagina="inicio"] .portal .lockup{margin-bottom:0}
+body[data-pagina="inicio"] .presenta .destacado{margin:var(--e7) auto 0}
+body[data-pagina="inicio"] .presenta .apoyo-portada{margin:var(--e5) auto 0}
+body[data-pagina="inicio"] .presenta .apoyo-portada p{margin:0}
+body[data-pagina="inicio"] .presenta .apoyo-portada p + p{margin-top:var(--e4)}
+body[data-pagina="inicio"] .opciones.par{border:0;padding:0;margin:var(--e7) auto 0;gap:var(--e5)}
+body[data-pagina="inicio"] .opciones.par > a{border:0;padding:0}
+body[data-pagina="inicio"] .vitrina{margin:var(--e7) auto 0}
+@media(max-width:640px){
+  body[data-pagina="inicio"] .presenta .destacado{margin-top:var(--e6)}
+  body[data-pagina="inicio"] .presenta .apoyo-portada{margin-top:var(--e4)}
+  body[data-pagina="inicio"] .opciones.par,body[data-pagina="inicio"] .vitrina{margin-top:var(--e6)}
+  body[data-pagina="inicio"] .opciones.par{gap:var(--e4)}
+}
+.titulo-pagina{font-size:var(--f-tit);font-weight:400;line-height:1.12;text-align:center;margin:var(--e3) 0 var(--e6)}
+.coleccion > .eti{margin-bottom:0}
+body[data-pagina="inicio"] .opciones{align-self:stretch;width:100%;box-sizing:border-box}
+.coleccion.pagina{padding-top:var(--e7)}
+@media(max-width:640px){.coleccion.pagina{padding-top:var(--e4)} .coleccion.pagina > .eti{display:none} .titulo-pagina{margin:0 0 var(--e5)}}
+.cabecera h1 a{color:inherit;text-decoration:none}
+.entrada-obra{text-align:center;padding:var(--e7) 0 var(--e6)}
+.entrada-obra h1{font-size:var(--f-tit);font-weight:400;line-height:1.12;margin:var(--e3) 0 var(--e5)}
+.entrada-obra .ficha{display:block;width:144px;margin:0 auto var(--e4)}
+.entrada-obra .desc{color:var(--gris);max-width:21em;margin:0 auto var(--e5)}
+.caminos-obra{grid-template-columns:repeat(2,1fr)}
+.partes-obra{max-width:var(--columna);margin:var(--e6) auto 0}
+.partes-obra > .eti{margin-bottom:var(--e3)}
+.lista-partes{list-style:none;margin:0;padding:0}
+.lista-partes a{display:grid;grid-template-columns:var(--e5) 1fr;padding:var(--e2) 0;text-decoration:none;color:var(--gris);line-height:1.4;border-bottom:1px solid var(--filete)}
+.lista-partes a:hover{color:var(--tinta)}
+@media(max-width:640px){
+  .entrada-obra{padding:var(--e5) 0 var(--e5)}
+  .entrada-obra h1{margin:var(--e2) 0 var(--e4)}
+  .caminos-obra{grid-template-columns:1fr}
+  .partes-obra{margin-top:var(--e5)}
+  .lista-partes a{font-size:var(--f-menor)}
+}
+.cortes{--m:0px;--a:33.333%;--b:66.666%;--h:5px;--f:21px;margin:0 calc(-1 * var(--m));position:relative;-webkit-user-select:none;user-select:none}
+.cortes .rotulos{position:relative;height:var(--e5);z-index:2}
+.cortes .rotulos button{position:absolute;top:0;height:100%;font:inherit;font-size:var(--f-eti);letter-spacing:.3em;text-transform:uppercase;color:var(--gris);background:none;border:0;padding:0;cursor:pointer;overflow:hidden;white-space:nowrap}
+.cortes .rotulos button.activo{color:var(--tinta)}
+.cortes .rotulos button.estrecho{writing-mode:vertical-rl;overflow:visible;height:auto;padding-top:2px;display:flex;justify-content:flex-start;align-items:center}
+.cortes .hojas{display:grid;grid-template-columns:minmax(0,1fr);cursor:pointer}
+.cortes .hoja{grid-area:1/1;transition:padding .35s ease,opacity .35s ease}
+.cortes.quieto .hoja{transition:none}
+
+.cortes .hoja.abierta{-webkit-user-select:text;user-select:text}
+.cortes .hoja.apagada{opacity:.45;-webkit-mask-composite:source-in;mask-composite:intersect}
+.cortes .hoja p+p{margin-top:var(--e3)}
+.cortes[data-vista="como"] .hoja{font-size:var(--f-menor);line-height:1.55}
+.cortes[data-vista="como"] .hoja h3{font-size:var(--f-eti);font-weight:400;letter-spacing:.3em;text-transform:uppercase;color:var(--gris);margin:var(--e4) 0 var(--e3)}
+.cortes[data-vista="como"] .hoja h3:first-child{margin-top:0}
+.cortes[data-vista="como"] .hoja ul{margin:0;padding:0;list-style:none}
+.cortes[data-vista="como"] .hoja li+li{margin-top:var(--e3)}
+.cortes[data-vista="como"] .hoja table{border-collapse:collapse;width:100%;table-layout:fixed;overflow-wrap:anywhere;font-size:inherit}
+.cortes[data-vista="como"] .hoja td,.cortes[data-vista="como"] .hoja th{border-top:1px solid var(--filete);padding:var(--e1) var(--e2) var(--e1) 0;vertical-align:top;text-align:left;font-weight:400}
+.glosario li.señalada{background:rgba(160,140,100,.12);outline:6px solid rgba(160,140,100,.12)}
+.eti a.steph{text-transform:none;color:inherit;text-decoration:none;border-bottom:1px dotted currentColor}
+.ayuda-cortes{color:var(--gris);font-size:var(--f-menor);font-style:italic;text-align:center;margin:0 0 var(--e4)}
+.ayuda-cortes[hidden]{display:none}
+
+.cortes .hoja p,.texto-largo p,.de-corrido p,.prosa p,.prosa li{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:6 3 3;text-wrap:pretty}
+h1,h2,h3,.destacado,.eti{-webkit-hyphens:manual;hyphens:manual}
+.antes{margin:var(--e4) 0 0;font-size:var(--f-menor);font-style:italic;color:var(--gris)}
+.antes a{color:var(--tinta);text-decoration:none;border-bottom:1px solid var(--filete)}
+.mapa{max-width:var(--ancho);margin:var(--e6) auto var(--e5);padding-top:var(--e4);border-top:1px solid var(--filete)}
+.mapa > .eti{text-align:center;margin-bottom:var(--e4)}
+.mapa-tramos{display:flex;gap:var(--e3)}
+.tramo-t{font-size:var(--f-eti);letter-spacing:.2em;text-transform:uppercase;color:var(--tinta);margin:0}
+.tramo-d{font-size:var(--f-eti);font-style:italic;color:var(--gris);margin:0 0 var(--e2)}
+.celdas{display:flex;gap:4px}
+.grupo{display:flex;gap:2px}
+.celda{flex:1 1 0;min-width:5px;height:21px;background:var(--velo);border:1px solid var(--filete);transition:background .2s ease}
+a.celda:hover,a.celda:focus-visible{background:var(--filete)}
+.celda.leida{background:color-mix(in srgb, var(--gris) 45%, var(--velo))}
+.celda.aqui{border-color:var(--tinta)}
+
+.leyenda{display:flex;flex-direction:column;gap:2px;margin:var(--e2) 0 0;font-size:var(--f-eti);line-height:1.45;color:var(--gris)}
+.leyenda a{color:inherit;text-decoration:none;align-self:flex-start;border-bottom:1px solid transparent}
+.leyenda a:hover,.leyenda a.luz{color:var(--tinta);border-color:var(--filete)}
+.grupo.luz .celda{background:var(--filete)}
+.leyenda b{font-weight:400;color:var(--tinta);font-variant-numeric:tabular-nums}
+@media (max-width:640px){.mapa-tramos{flex-direction:column;gap:var(--e4)} .tramo{flex:none!important}}
+.de-corrido section{margin-bottom:var(--e6)}
+.de-corrido section > .eti{margin-bottom:var(--e3)}
+.de-corrido section > .eti a{text-decoration:none;color:inherit;border-bottom:1px solid var(--filete)}
+.de-corrido p + p{margin-top:var(--e3)}
+.antes-de .mapa{margin-top:var(--e6)}
+
+.no-existe{text-align:center;max-width:var(--columna);margin:0 auto;padding:var(--e7) 0 var(--e6)}
+.no-existe h1{font-size:var(--f-sub);line-height:1.272;margin:var(--e3) 0 var(--e5)}
+.lista-partes a.leida span:last-child::after,.indice ol a.leida span:last-child::after,.capa-partes a.leida span:last-child::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gris);margin-left:var(--e2);vertical-align:.2em;opacity:.7}
+.queda{color:var(--gris);font-style:italic;font-size:var(--f-menor);text-align:center;margin:var(--e6) 0 var(--e4)!important;text-indent:0!important}
+.fin-obra{text-align:center;border-top:1px solid var(--filete);margin:var(--e6) 0 var(--e5);padding-top:var(--e5)}
+.fin-obra p{text-indent:0!important}
+.fin-obra p + p{margin-top:var(--e3)}
+.fin-obra .destacado{margin-bottom:var(--e3)}
+
+
+.hoja.abierta .gl{cursor:help;text-decoration:underline dotted var(--gris);text-underline-offset:.22em;text-decoration-thickness:1.5px}
+.hoja.abierta .gl:hover,.hoja.abierta .gl:focus-visible{text-decoration-color:var(--tinta);outline:none}
+.tarjeta-glos{position:absolute;z-index:30;background:var(--papel);color:var(--tinta);border:1px solid var(--filete);padding:var(--e3) var(--e4);font-size:var(--f-menor);line-height:1.5;text-align:left}
+.tarjeta-glos p{margin:0;text-indent:0}
+@media print{.tarjeta-glos{display:none}}
+
+.grabado-fin{margin:var(--e5) auto var(--e6)}
+.grabado-fin img{display:block;width:89px;height:auto;margin:0 auto var(--e4);opacity:0;transform:translateY(8px);transition:opacity 1.6s ease,transform 1.6s ease}
+.grabado-fin.visto img{opacity:1;transform:none}
+.grabado-fin blockquote{font-style:italic;margin:0 auto var(--e2);max-width:28em;line-height:1.5}
+:root[data-tema="noche"] .grabado-fin img{filter:invert(.88) sepia(.2)}
+@media(prefers-reduced-motion:reduce){.grabado-fin img{transition:none;opacity:1;transform:none}}
+.frase-dia{margin:var(--e5) auto var(--e4);max-width:30em;text-align:center}
+.frase-dia blockquote{margin:0;font-style:italic;color:var(--tinta);line-height:1.5;text-wrap:balance}
+.frase-dia figcaption{margin-top:var(--e2);font-size:var(--f-eti);letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
+.frase-dia figcaption a{text-decoration:none;color:inherit}
+.frase-dia figcaption i{font-style:normal}
+.presenta .frase-dia blockquote,.presenta .frase-dia figcaption{text-align:center}
+
+@keyframes rosa{from{transform:rotate(-90deg)}to{transform:rotate(0)}}
+
+.portal.gira .lockup .emblema{animation:rosa 3.2s cubic-bezier(.16,.84,.24,1)}
+
+.portal .lockup .lk-fila > .rosa{position:relative;display:block;width:var(--lk-e);transform:none}
+.portal.gira .rosa{animation:rosa 2.4s cubic-bezier(.16,.84,.24,1)}
+.portal.gira .lockup .emblema{animation:none}
+.portal .rosa .emblema{visibility:hidden}
+
+.portal .rosa{pointer-events:none}
+.portal .rosa img{pointer-events:none}
+.portal .rosa::after{content:"";position:absolute;left:0;top:.5%;width:100%;aspect-ratio:1;border-radius:50%;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.portal .rosa .punta,.portal .rosa .nucleo{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+@keyframes latido{
+  0%{transform:none;animation-timing-function:cubic-bezier(.35,0,.25,1)}
+  9%{transform:translate(calc(var(--dx) * 1.6%),calc(var(--dy) * 1.6%)) scale(1.03);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+  19%{transform:translate(calc(var(--dx) * .4%),calc(var(--dy) * .4%)) scale(1.006);animation-timing-function:cubic-bezier(.35,0,.25,1)}
+  28%{transform:translate(calc(var(--dx) * 1%),calc(var(--dy) * 1%)) scale(1.017);animation-timing-function:cubic-bezier(.25,0,.25,1)}
+  52%,100%{transform:none}}
+@keyframes latido-centro{
+  0%{transform:none;animation-timing-function:cubic-bezier(.35,0,.25,1)}
+  9%{transform:scale(1.03);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+  19%{transform:scale(1.006);animation-timing-function:cubic-bezier(.35,0,.25,1)}
+  28%{transform:scale(1.017);animation-timing-function:cubic-bezier(.25,0,.25,1)}
+  52%,100%{transform:none}}
+@keyframes latido-b{
+  0%{transform:none;animation-timing-function:cubic-bezier(.35,0,.25,1)}
+  9%{transform:translate(calc(var(--dx) * 1.6%),calc(var(--dy) * 1.6%)) scale(1.03);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+  19%{transform:translate(calc(var(--dx) * .4%),calc(var(--dy) * .4%)) scale(1.006);animation-timing-function:cubic-bezier(.35,0,.25,1)}
+  28%{transform:translate(calc(var(--dx) * 1%),calc(var(--dy) * 1%)) scale(1.017);animation-timing-function:cubic-bezier(.25,0,.25,1)}
+  52%,100%{transform:none}}
+@keyframes latido-centro-b{
+  0%{transform:none;animation-timing-function:cubic-bezier(.35,0,.25,1)}
+  9%{transform:scale(1.03);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+  19%{transform:scale(1.006);animation-timing-function:cubic-bezier(.35,0,.25,1)}
+  28%{transform:scale(1.017);animation-timing-function:cubic-bezier(.25,0,.25,1)}
+  52%,100%{transform:none}}
+.portal .rosa .punta,.portal .rosa .nucleo{transform-origin:50% 50.5%}
+
+.portal .rosa .punta{transition:translate .9s cubic-bezier(.16,.84,.24,1);animation:latido 2s linear .6s infinite}
+.portal .rosa .nucleo{animation:latido-centro 2s linear .6s infinite}
+
+
+.portal.gira .rosa .punta,.portal.gira .rosa .nucleo{animation-delay:2.6s}
+@media (hover:hover){.portal .rosa:hover .punta{animation:latido-b 2s linear .6s infinite}.portal .rosa:hover .nucleo{animation:latido-centro-b 2s linear .6s infinite}}
+@media (hover:hover){.portal .rosa:hover .punta{translate:calc(var(--dx) * 4.5%) calc(var(--dy) * 4.5%)}}
+@keyframes espina{0%,100%{translate:0 0}35%,60%{translate:calc(var(--dx) * 4.5%) calc(var(--dy) * 4.5%)}}
+.portal .rosa.abre .punta{animation:latido 2s linear infinite,espina 1.4s cubic-bezier(.16,.84,.24,1)}
+@media (prefers-reduced-motion:reduce){.portal.gira .rosa{animation:none}.portal .rosa .punta,.portal .rosa .nucleo{transition:none;animation:none!important;transform:none!important;translate:none!important}}
+.glos-herr{margin:var(--e4) 0 var(--e5);position:sticky;top:0;background:var(--papel);padding:var(--e3) 0;z-index:3;border-bottom:1px solid var(--filete)}
+.glos-herr input{width:100%;font:inherit;font-size:var(--f-menor);color:var(--tinta);background:transparent;border:0;border-bottom:1px solid var(--gris);padding:var(--e2) 0;outline:0;border-radius:0;-webkit-appearance:none;appearance:none}
+.glos-herr input:focus{border-color:var(--tinta)}
+.glos-herr input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.glos-herr input::placeholder{color:var(--gris);font-style:italic}
+.letras{display:flex;flex-wrap:wrap;gap:2px var(--e2);margin-top:var(--e3);font-size:var(--f-eti);letter-spacing:.1em}
+.letras button{font:inherit;color:var(--tinta);background:none;border:0;padding:var(--e1) 2px;cursor:pointer}
+.letras span{color:var(--filete);padding:var(--e1) 2px}
+.glos-herr .nada{margin-top:var(--e3);font-style:italic;font-size:var(--f-menor)}
+.glosario li[hidden]{display:none}
+.glosario li{scroll-margin-top:144px}
+.citar{position:absolute;z-index:40;font:inherit;font-size:var(--f-eti);letter-spacing:.2em;text-transform:uppercase;color:var(--papel);background:var(--tinta);border:0;border-radius:2px;padding:var(--e2) var(--e3);cursor:pointer;box-shadow:0 5px 21px rgba(0,0,0,.12)}
+.citar[hidden]{display:none}
+.acciones{position:absolute;z-index:40;display:flex;background:var(--tinta);border-radius:2px;box-shadow:0 5px 21px rgba(0,0,0,.12)}
+.acciones[hidden]{display:none}
+.acciones button{font:inherit;font-size:var(--f-eti);letter-spacing:.2em;text-transform:uppercase;color:var(--papel);background:none;border:0;padding:var(--e2) var(--e3);cursor:pointer}
+.acciones button + button{border-left:1px solid color-mix(in srgb, var(--papel) 25%, transparent)}
+mark.subr{background:none;color:inherit;text-decoration:underline;text-decoration-color:var(--gris);text-decoration-thickness:1px;text-underline-offset:.24em;cursor:pointer}
+.st{font-size:.6em;letter-spacing:.06em;color:var(--gris);vertical-align:.45em;line-height:0;margin:0 .3em 0 .1em;font-family:Pagella,serif}
+.colofon{display:none}
+.tus-subrayados{text-align:center;margin:var(--e5) 0 0;font-size:var(--f-menor);font-style:italic}
+.subrayados figure{margin:0;padding:var(--e4) 0;border-top:1px solid var(--filete)}
+.subrayados blockquote{margin:0;font-style:italic}
+.subrayados figcaption{margin-top:var(--e2);font-size:var(--f-eti);letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
+.subrayados figcaption a{text-decoration:none;color:inherit}
+@keyframes insinua{0%,100%{transform:scale(1);color:var(--gris)}50%{transform:scale(1.25);color:var(--tinta)}}
+.sitio .tema.insinua svg{animation:insinua 1.6s ease-in-out 1.2s 1}
+@media (prefers-reduced-motion:reduce){.sitio .tema.insinua svg{animation:none}}
+
+
+.cortes .hoja{font-size:calc(1em * var(--escala))}
+.cortes[data-vista="como"] .hoja{font-size:calc(var(--f-menor) * var(--escala))}
+
+.retrato.vacio{display:flex;align-items:center;justify-content:center;aspect-ratio:800/992;box-sizing:border-box;width:100%;border:1px solid var(--linea, #ddd4c3);color:var(--gris);font-size:var(--f-menor);letter-spacing:.2em;text-transform:uppercase}
+.linea-parte{display:flex;justify-content:space-between;align-items:baseline;gap:var(--e3)}
+.linea-parte .eti{margin:0}
+.herr{display:flex;gap:var(--e4);flex:none}
+.herr button{font:inherit;font-size:var(--f-eti);letter-spacing:.2em;text-transform:uppercase;color:var(--gris);background:none;border:0;padding:var(--e2) 0;margin:calc(-1 * var(--e2)) 0;cursor:pointer}
+.herr button:hover,.herr button[aria-expanded="true"]{color:var(--tinta)}
+
+
+.ajustes{display:flex;align-items:center;gap:var(--e2);color:var(--gris)}
+.ajustes .a-peq{font-size:11px;line-height:1}
+.ajustes .a-gr{font-size:17px;line-height:1}
+.ajustes input{-webkit-appearance:none;appearance:none;width:55px;height:21px;background:transparent;margin:0;cursor:pointer}
+.ajustes input::-webkit-slider-runnable-track{height:1px;background:var(--filete)}
+.ajustes input::-moz-range-track{height:1px;background:var(--filete)}
+.ajustes input::-webkit-slider-thumb{-webkit-appearance:none;width:9px;height:9px;border-radius:50%;background:var(--gris);margin-top:-4px;border:0}
+.ajustes input::-moz-range-thumb{width:9px;height:9px;border-radius:50%;background:var(--gris);border:0}
+.ajustes input:hover::-webkit-slider-thumb,.ajustes input:focus-visible::-webkit-slider-thumb{background:var(--tinta)}
+.ajustes input:hover::-moz-range-thumb,.ajustes input:focus-visible::-moz-range-thumb{background:var(--tinta)}
+.ajustes input:focus-visible{outline:1px solid var(--tinta);outline-offset:3px}
+.ajustes .muestra-tema{width:11px;height:11px;margin:0;padding:0;flex:none;box-sizing:border-box}
+.ajustes .a-gr{margin-right:var(--e3)}
+@media(max-width:640px){.linea-parte{flex-wrap:wrap;row-gap:var(--e2)}.linea-parte .herr{width:100%;justify-content:space-between}}
+.muestra-tema{width:21px;height:21px;border-radius:50%;padding:0;margin-left:var(--e3);cursor:pointer;border:1px solid var(--gris);transition:box-shadow .2s ease}
+.muestra-tema.dia{background:#f6f1e6}
+.muestra-tema.noche{background:#1c1a16}
+.muestra-tema[aria-pressed="true"]{box-shadow:0 0 0 2px var(--papel),0 0 0 3px var(--tinta)}
+.aviso-copia{color:var(--gris);font-style:italic;font-size:var(--f-menor);text-transform:none;letter-spacing:0}
+
+@media (min-width:641px) and (max-width:900px){nav.obra{position:relative}}
+nav.obra::after,.barra::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:calc(var(--p, 0) * 100%);background:var(--tinta);opacity:.55;pointer-events:none}
+
+.sitio{position:relative}
+.sitio .tema{position:absolute;top:var(--e6);left:max(var(--e4), calc(50% - var(--ancho) / 2));width:34px;height:34px;margin:-8px 0 0 -8px;display:grid;place-items:center;background:none;border:0;padding:0;color:var(--gris);cursor:pointer;transition:color .2s ease}
+.sitio .tema:hover{color:var(--tinta)}
+.sitio .tema svg{width:17px;height:17px;display:block}
+@media (max-width:640px){.sitio .tema{position:static;order:-1;margin:calc(-1 * var(--e3)) var(--e2) calc(-1 * var(--e3)) -8px;flex:none} .sitio .marca{margin-right:auto}}
+
+@media print{
+  :root,:root[data-tema]{--papel:#fff;--tinta:#000;--gris:#444;--filete:#bbb}
+  body{background:#fff;color:#000;font-size:12pt}
+  .sitio,nav.obra,.barra,.capa,.indice,.pest-movil,.ver-movil,.rotulos,.ayuda-cortes,.dos-pasos,.pasos,.herr,.ajustes,footer,.sugerir,.como-parte,.cabecera p.sub{display:none!important}
+  .dos{display:block}
+  .cortes .hojas{display:block}
+  .cortes .hoja{display:block;-webkit-mask-image:none!important;mask-image:none!important;padding:0!important;opacity:1!important}
+  .cortes[data-abierto] .hoja:not(.abierta){display:none}
+  .cortes[data-vista="leer"]:not([data-abierto]) .hoja:not([data-k="v3"]){display:none}
+  .cortes[data-vista="como"] .hoja + .hoja{margin-top:var(--e5)}
+  a{text-decoration:none}
+  .colofon{display:block;margin-top:var(--e6);padding-top:var(--e3);border-top:1px solid #bbb;font-size:9pt;color:#444;text-align:center}
+  mark.subr{text-decoration:none}
+}
+
+.presenta p.seguir,.seguir{text-align:center;margin:var(--e4) 0 0;font-size:var(--f-menor);font-style:italic;color:var(--gris)}
+.seguir a{color:var(--tinta);text-decoration:none;border-bottom:1px solid var(--filete);padding-bottom:1px}
+.seguir a:hover{border-color:var(--tinta)}
+.desde-principio{margin-top:var(--e3)!important;font-size:var(--f-menor);font-style:italic}
+.desde-principio a{color:var(--gris)}
+.dos-pasos{display:flex;justify-content:center;gap:var(--e5);margin:0 0 var(--e4)}
+.dos-pasos button{font:inherit;font-size:var(--f-eti);letter-spacing:.3em;text-transform:uppercase;color:var(--gris);background:none;border:0;border-bottom:1px solid transparent;padding:var(--e2) 0 var(--e1);cursor:pointer}
+.dos-pasos button.activo{color:var(--tinta);border-color:var(--tinta)}
+.dos-pasos button:hover{color:var(--tinta)}
+@media (max-width:640px){.dos-pasos{gap:var(--e4)} .dos-pasos button{letter-spacing:.2em}}
+.cortes[data-vista="como"] .rotulos{visibility:hidden;height:0}
+.clave{color:var(--gris);font-size:var(--f-menor);font-style:italic;margin:0 0 var(--e4)!important;text-indent:0!important}
+@media(max-width:640px){.cortes{--m:var(--e4)}}
+.descargas .que-trae{max-width:21em;margin:var(--e4) auto}
+.como-parte{margin-left:var(--e2);white-space:nowrap;font-weight:400;letter-spacing:0;text-transform:none;font-style:italic;font-size:var(--f-menor);color:var(--gris);text-decoration:none;border-bottom:1px solid var(--filete);line-height:1.2}
+.sitio .lockup,.marca-pie{--lk-f:var(--f-eti);--lk-ls:.42em;--lk-e:34px;--lk-g:8px;--lk-dh:0px;--lk-da:-2px;--lk-db:0px;text-decoration:none;color:inherit}
+.sitio .lockup{display:inline-block;margin-bottom:var(--e4)}
+.sitio .lockup .emblema,.marca-pie .emblema{display:block;width:var(--lk-e);height:auto;margin:0}
+.marca-pie{display:block;width:max-content;margin:0 auto}
+.marca-pie .emblema{opacity:.75}
+footer .ed{display:block;margin-top:var(--e3)}
+@media(max-width:640px){
+  .sitio .lockup{--lk-e:21px;--lk-g:5px;--lk-da:-3px;margin:0;letter-spacing:0}
+  .marca-pie{--lk-e:21px;--lk-g:5px;--lk-da:-3px}
+}
+.apoyo-portada{text-align:center;margin:var(--e6) auto 0;max-width:var(--columna)}
+.apoyo-portada p{color:var(--gris);margin:0 0 var(--e4)}
+.apoyo-portada .boton{color:var(--tinta)}
+.presenta .apoyo-portada{margin:var(--e5) auto 0}
+.presenta .apoyo-portada p{text-align:center}
+@media(max-width:640px){.apoyo-portada{margin-top:var(--e5)}}
+.texto-largo .ejemplo{color:var(--gris);font-size:var(--f-menor)}
+</style>
+<link rel="icon" href="emblema.png">
+</head>
+<body><script>try{var t=localStorage.getItem('bgg.tema');if(t)document.documentElement.dataset.tema=JSON.parse(t);var e=localStorage.getItem('bgg.escala');if(e)document.documentElement.style.setProperty('--escala',JSON.parse(e));}catch(e){}</script>
+<header class="sitio">
+  <a class="marca lockup" href="#/" aria-label="Biblioteca Gervas Goyanes"><span class="lk-arriba">Biblioteca</span><span class="lk-fila"><span>Gervas</span><img class="emblema" src="emblema.png" width="144" height="148" alt=""><span>Goyanes</span></span></a>
+  <button class="tema" id="tema" type="button" aria-label="Leer de noche" title="Leer de noche"></button>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="secciones">Menú</button>
+  <nav id="secciones" aria-label="Secciones"><a href="#/obras" id="n-ed">Autores y obras</a><a href="#/proyecto" id="n-pro">El proyecto</a><a href="#/por-que" id="n-por">Por qué lo hago</a><a href="#/apoyar" id="n-apo">Apoyar</a></nav>
+</header>
+<main id="app"></main>
+<footer><span class="fino"></span><span class="lockup marca-pie" aria-label="Biblioteca Gervas Goyanes"><span class="lk-arriba">Biblioteca</span><span class="lk-fila"><span>Gervas</span><img class="emblema" src="emblema.png" width="144" height="148" alt=""><span>Goyanes</span></span></span><p class="licencia" id="licencia"></p><a class="legal" href="#/docentes">Para docentes</a> <span class="sep-pie" aria-hidden="true">·</span> <a class="legal" href="#/aviso-legal">Aviso legal y privacidad</a></footer>
+
+<script>
+const APOYO = {url: 'https://ko-fi.com/gervasgoyanes', plataforma: 'Ko-fi'};
+const PUBLICO = true;
+if(PUBLICO && window.top !== window.self) document.documentElement.hidden = true;
+const LIBRO = true;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let PARTES = [], DECIS = '', GLOS = '', VOZ = '';
+const ok = p => p.estado.startsWith('Aprob');
+
+const AUTORES = [
+  {id:'platon', nombre:'Platón', fechas:'h. 427 – 347 a. C.', foto:'retratos/platon.jpg', ref:'retratos/platon_ref.jpg', ref_ok:true,
+   credito:'Foto de Marie-Lan Nguyen (2009), <a href="https://creativecommons.org/licenses/by/3.0/deed.es" rel="license noopener">CC BY 3.0</a>, recortada y con otro fondo.',
+   pie:'Retrato imaginado a partir de la herma de Platón del Museo Pío-Clementino (Vaticano), copia romana del retrato de Silanion.',
+   pie_ref:'A la izquierda, la herma de Platón del Museo Pío-Clementino (Vaticano), copia romana del retrato de Silanion; a la derecha, el retrato imaginado a partir de ella. Desliza la línea para compararlos.',
+   nota:'Filósofo ateniense, discípulo de Sócrates. Escribió casi toda su obra en diálogos, y en ellos Sócrates es casi siempre el que pregunta.',
+   humano:'Cuando nació lo llamaron Aristocles, como a su abuelo. «Platón» era un apodo: se lo puso su maestro de lucha por lo ancho de su espalda, porque en griego <i>platýs</i> quiere decir «ancho». De joven escribía tragedias, y el día que oyó hablar a Sócrates las echó al fuego. Lo cuenta Diógenes Laercio, que escribió unos seis siglos después y no siempre es de fiar. Sea del todo cierto o no, dice algo verdadero de él: que una conversación le cambió la vida.'},
+  {id:'epicuro', nombre:'Epicuro', fechas:'341 – 270 a. C.', foto:'retratos/epicuro.jpg', ref:'retratos/epicuro_ref.jpg', ref_ok:true,
+   credito:'Foto del Metropolitan Museum of Art, de dominio público (CC0); aquí, recortada y con otro fondo.',
+   pie:'Retrato imaginado a partir de una cabeza antigua de Epicuro.',
+   pie_ref:'A la izquierda, una cabeza de mármol de Epicuro del Metropolitan Museum of Art (Nueva York), copia romana del siglo II d. C.; a la derecha, el retrato imaginado a partir de ella. Desliza la línea para compararlos.',
+   nota:'Filósofo griego, fundador en Atenas de una escuela en un jardín, donde vivían y estudiaban juntos amigos y discípulos. Enseñó que la felicidad está en no temer a los dioses ni a la muerte, y en un placer que es, sobre todo, no sufrir.',
+   humano:'Su nombre ha acabado queriendo decir comer y beber sin medida, y él vivía con pan y agua. En una de sus cartas le pide a un amigo: «Mándame un tarrito de queso, para darme un festín cuando quiera». Lo recoge Diógenes Laercio. Para Epicuro, el placer no estaba en tener mucho, sino en disfrutar de verdad de lo poco.'},
+  {id:'gracian', nombre:'Baltasar Gracián', fechas:'1601 – 1658', foto:'retratos/gracian.jpg', ref:'retratos/gracian_ref.jpg', ref_ok:false,
+   pie:'Retrato imaginado a partir del retrato anónimo de Gracián conservado en Graus (iglesia de San Miguel).',
+   nota:'Jesuita aragonés, uno de los grandes prosistas del Siglo de Oro. Su Oráculo manual reúne trescientos aforismos sobre cómo vivir con prudencia entre los demás.'},
+  {id:'seneca', nombre:'Séneca', fechas:'h. 4 a. C. – 65 d. C.', foto:'retratos/seneca.jpg', ref:'retratos/seneca_ref.jpg', ref_ok:true,
+   credito:'El grabado es de dominio público; aquí, puesto de frente y con otro fondo.',
+   pie:'Retrato imaginado a partir del grabado de L. Vorsterman sobre dibujo de Rubens (1638), del busto que en su época se tenía por Séneca.',
+   pie_ref:'A la izquierda, el grabado de Lucas Vorsterman sobre dibujo de Rubens (1638), del busto que en su época se tenía por Séneca; a la derecha, el retrato imaginado a partir de él. Desliza la línea para compararlos.',
+   nota:'Filósofo estoico nacido en Córdoba, consejero de Nerón. Escribió sobre la vida, el tiempo y la muerte con una claridad que sigue sorprendiendo.',
+   humano:'Durante un tiempo vivió encima de unos baños públicos, y se quejaba del ruido como cualquiera que intenta estudiar: los gruñidos de los que levantaban pesas, el depilador de axilas que gritaba para buscar clientes y solo se callaba cuando hacía gritar al cliente, y los vendedores de salchichas y de pasteles, cada uno con su pregón. Lo cuenta él mismo en una carta a su amigo Lucilio. Su conclusión: el silencio que importa es el de dentro.'},
+  {id:'schopenhauer', nombre:'Arthur Schopenhauer', fechas:'1788 – 1860', foto:'retratos/schopenhauer.jpg', ref:'retratos/schopenhauer_ref.jpg', ref_ok:true,
+   credito:'Fotografía de Johann Schäfer (1859), de dominio público; aquí, con otro fondo.',
+   pie:'Retrato imaginado a partir de una fotografía de sus últimos años.',
+   pie_ref:'A la izquierda, la fotografía que le hizo Johann Schäfer en marzo de 1859, un año antes de su muerte; a la derecha, el retrato imaginado a partir de ella. Desliza la línea para compararlos.',
+   nota:'Filósofo alemán. Pensó que el mundo es voluntad, un querer ciego que nos hace sufrir, y que el arte y la compasión nos libran de él por un momento.',
+   humano:'El gran pesimista vivió solo en Fráncfort sus últimos veintisiete años, siempre con un caniche al lado. A uno lo llamó Atma, que en sánscrito quiere decir «alma». Y cuando el perro se portaba mal, le reñía en voz alta con el peor insulto que conocía: «¡Humano!».'},
+  {id:'weil', nombre:'Simone Weil', fechas:'1909 – 1943', foto:'retratos/weil.jpg', ref:'retratos/weil_ref.jpg', ref_ok:true,
+   credito:'Fotografía de autor desconocido; aquí, con otro fondo.',
+   pie:'Retrato imaginado a partir de una fotografía de su juventud.',
+   pie_ref:'A la izquierda, una fotografía de su juventud; a la derecha, el retrato imaginado a partir de ella. Desliza la línea para compararlos.',
+   nota:'Filósofa francesa. Profesora, obrera de fábrica por decisión propia y miliciana en la guerra de España, escribió sobre la atención, la justicia y la desgracia. Murió en Inglaterra, mientras trabajaba para la Francia Libre.',
+   humano:'En el instituto, su profesor de filosofía, el famoso Alain, la apodó «la Marciana». Quizá por sus gafas redondas, quizá porque, según él, escribía comentarios de Spinoza «que lo superaban todo». Pensaba tan distinto de los demás que parecía llegada de otro planeta.'},
+];
+const OBRAS = [
+  {id:'apologia', autor:'platon', titulo:'Apología de Sócrates', cubierta:'cubiertas/apologia.jpg', lista:true, antes:true,
+   referencia:'páginas de Stephanus', glos_ref:'stephanus',
+   ref_titulo:'Páginas de Stephanus: la numeración con la que se cita a Platón en todo el mundo.',
+   desc:'La defensa de Sócrates ante el tribunal que lo condenó a muerte.',
+   epub:'descargas/Platon_Apologia_de_Socrates.epub', pdf:'descargas/Platon_Apologia_de_Socrates.pdf',
+   grabado:{src:'cubiertas/apologia_grabado.png', parte:17, pag:'30e', cita:'Un caballo grande y de buena raza, pero algo lento por su tamaño, que necesita que lo despierte un tábano'}},
+  {id:'oraculo', autor:'gracian', titulo:'Oráculo manual y arte de prudencia', lista:false, desc:'Trescientos aforismos para vivir con prudencia entre los demás (Huesca, 1647).'},
+  {id:'epicuro', autor:'epicuro', titulo:'Carta a Meneceo', cubierta:'cubiertas/epicuro.jpg', lista:false, proxima:true,
+   desc:'La ética de Epicuro en una carta: no temer a los dioses ni a la muerte, y vivir con placer, que es vivir con sensatez.',
+   referencia:'secciones', glos_ref:null,
+   ref_titulo:'Las secciones del libro X de Diógenes Laercio, que conservó la carta: la numeración con la que se cita.',
+   grabado:{src:'cubiertas/epicuro_grabado.png', alt:'La espiga de la cubierta', alto:214, parte:5, pag:'131', cita:'La torta de cebada y el agua dan el placer más alto cuando alguien que los necesita se los lleva a la boca'},
+   fuentes:`
+  <p>Todo lo que se ha usado para esta obra, y para qué.</p>
+  <h3>El original</h3>
+  <p>La carta solo se conserva porque Diógenes Laercio la copió entera en sus <i>Vidas de los filósofos ilustres</i> (libro X, 122-135). Se traduce el texto griego de R. D. Hicks, <i>Lives of Eminent Philosophers</i>, tomo II (Loeb Classical Library, Londres, 1925), que sigue la edición crítica de Hermann Usener (<i>Epicurea</i>, Leipzig, 1887). Está libre de derechos. Se tomó de su transcripción en la biblioteca digital Perseus y se leyó entera contra el escaneo del libro impreso: tenía tres erratas, corregidas aquí.</p>
+  <h3>La traducción fiel</h3>
+  <p>Propia, hecha desde cero frase a frase sobre el griego de Hicks, sin mirar otras traducciones.</p>
+  <h3>Traducciones y estudios con los que se compara</h3>
+  <ul>
+    <li>R. D. Hicks, la traducción inglesa y las notas de la misma edición (1925).</li>
+    <li>José Ortiz y Sanz, <i>Los diez libros de Diógenes Laercio</i>, tomo II (Madrid, 1792).</li>
+    <li>Carlos García Gual, <i>Epicuro</i> (Madrid, Alianza, 1981), y su versión revisada de la carta en <i>Filosofía para la felicidad</i> (2013).</li>
+    <li>José Vara, <i>Epicuro. Obras completas</i> (Madrid, Cátedra, 1995).</li>
+    <li>Emilio Lledó, <i>El epicureísmo</i> (Madrid, Taurus, 1995).</li>
+  </ul>
+  <p>De las obras con derechos se usa su conocimiento y se cita su elección; no se reproduce su texto. Las comparaciones se hacen después de la traducción fiel y antes de cerrar la de hoy.</p>`},
+  {id:'brevedad', autor:'seneca', titulo:'Sobre la brevedad de la vida', cubierta:'cubiertas/brevedad.jpg', lista:false, proxima:true, desc:'La vida no es corta: la hacemos corta al malgastarla.'},
+  {id:'arte', autor:'schopenhauer', titulo:'El arte de salirse con la suya', cubierta:'cubiertas/schopenhauer.jpg', lista:false, proxima:true,
+   desc:'Treinta y ocho estratagemas para ganar una discusión aunque no se tenga razón, y cómo reconocerlas.'},
+  {id:'partidos', autor:'weil', titulo:'Nota sobre la supresión general de los partidos políticos', cubierta:'cubiertas/weil.jpg', lista:false, proxima:true,
+   desc:'Por qué los partidos políticos, por cómo están hechos, apartan de la verdad y de la justicia, y por qué propone suprimirlos.'},
+];
+const autorDe = o => AUTORES.find(a => a.id === o.autor);
+const PROXIMAS = OBRAS.filter(o => !o.lista && o.proxima);
+OBRAS.splice(0, OBRAS.length, ...OBRAS.filter(o => o.lista));
+const autoresVisibles = () => AUTORES.filter(a => OBRAS.some(o => o.autor === a.id));
+const autoresProximos = () => AUTORES.filter(a => !OBRAS.some(o => o.autor === a.id) && PROXIMAS.some(o => o.autor === a.id));
+const plural = (n, s, p) => `${n} ${n === 1 ? s : p}`;
+
+function cubierta(o){
+  const a = autorDe(o);
+  return o.cubierta
+    ? `<img class="cubierta" src="${o.cubierta}" alt="Cubierta: ${esc(a.nombre)}, ${esc(o.titulo)}" width="600" height="900">`
+    : `<span class="cubierta vacia" aria-hidden="true"><span class="a">${esc(a.nombre)}</span><span class="t">${esc(o.titulo)}</span></span>`;
+}
+const refVisible = a => a.ref && (!PUBLICO || a.ref_ok);
+function retrato(a){
+  if(!a.foto) return `<span class="retrato vacio"><span>${esc(a.nombre)}</span></span>`;
+  return `<span class="retrato"><img src="${a.foto}" alt="Retrato imaginado de ${esc(a.nombre)}" width="800" height="992">${refVisible(a) ? `<img class="ref" src="${a.ref}" alt="" width="800" height="992">` : ''}</span>`;
+}
+function comparador(a){
+  if(!a.foto) return retrato(a);
+  if(!refVisible(a)) return `<span class="retrato"><img src="${a.foto}" alt="Retrato imaginado de ${esc(a.nombre)}" width="800" height="992"></span>`;
+  return `<div class="comparar" style="--x:50%">
+    <img src="${a.ref}" alt="Referencia histórica de ${esc(a.nombre)}" width="800" height="992">
+    <img class="encima" src="${a.foto}" alt="Retrato imaginado de ${esc(a.nombre)}" width="800" height="992">
+    <span class="linea" aria-hidden="true"></span>
+    <input type="range" min="0" max="100" value="50" aria-label="Deslizar entre la referencia y la recreación">
+  </div>`;
+}
+const enlaceObra = o => o.lista ? `#/${o.id}` : `#/obra/${o.id}`;
+const fichaObra = o => `<a class="ficha" href="${enlaceObra(o)}" aria-label="${esc(o.titulo)}, de ${esc(autorDe(o).nombre)}">${cubierta(o)}</a>`;
+const fichaProxima = o => `<div class="ficha proxima" aria-label="${esc(o.titulo)}, de ${esc(autorDe(o).nombre)}: próximamente">${cubierta(o)}<p class="meta"><span>Próximamente</span></p></div>`;
+const fichaAutorProximo = a => `<a class="ficha" href="#/autor/${a.id}">${retrato(a)}<p class="meta"><b>${esc(a.nombre)}</b><span>Próximamente</span></p></a>`;
+const fichaAutor = a => `<a class="ficha" href="#/autor/${a.id}">${retrato(a)}<p class="meta"><b>${esc(a.nombre)}</b><span>${plural(OBRAS.filter(o => o.autor === a.id).length, 'obra', 'obras')}</span></p></a>`;
+
+const MUESTRA = [['Original', 'Ὅτι μὲν ὑμεῖς, ὦ ἄνδρες Ἀθηναῖοι, πεπόνθατε ὑπὸ τῶν ἐμῶν κατηγόρων, οὐκ οἶδα…', 'grc'],
+  ['Traducción fiel', 'Lo que vosotros, atenienses, habéis experimentado por obra de mis acusadores, no lo sé…'],
+  ['Versión de hoy', 'No sé qué efecto os han causado mis acusadores, atenienses…']];
+let MODO = 'autores';
+const estante = () => MODO === 'obras' ? OBRAS.map(fichaObra).join('') + PROXIMAS.map(fichaProxima).join('') : autoresVisibles().map(fichaAutor).join('') + autoresProximos().map(fichaAutorProximo).join('');
+
+const FRASES = [[1, 'esa es la virtud del juez; y la del orador, decir la verdad'], [4, 'Yo también me daría importancia y presumiría si supiera eso; pero es que no lo sé'],
+  [6, 'él cree saber algo sin saberlo, y yo, igual que no sé, tampoco creo saber'], [8, 'la sabiduría humana vale poco o nada'],
+  [14, 'si lo que hace es justo o injusto, y si es lo que haría un hombre bueno o uno malo'], [15, 'temer la muerte no es otra cosa que creerse sabio sin serlo'],
+  [15, 'Nadie sabe qué es la muerte, ni siquiera si será para el hombre el mayor de todos los bienes, y la temen como si supieran bien que es el mayor de los males'],
+  [16, 'obedeceré al dios antes que a vosotros'], [16, 'Mientras respire y pueda, no dejaré de filosofar'],
+  [16, 'La virtud no viene del dinero; es la virtud la que hace que el dinero y todo lo demás sean buenos para la gente, tanto en privado como en público'],
+  [17, 'no creo que esté permitido que un hombre mejor reciba daño de uno peor'], [19, 'no hacer nada injusto ni impío es lo único que me importa'],
+  [21, 'el juez no se sienta ahí para regalar la justicia como un favor, sino para juzgar lo que es justo'], [25, 'una vida sin examen no es vida para un hombre'],
+  [26, 'lo difícil no sea escapar de la muerte; mucho más difícil es escapar de la maldad, que corre más que la muerte'],
+  [26, 'Prefiero mil veces morir habiéndome defendido así que vivir de la otra manera'], [27, 'no cortarles las alas a los demás, sino prepararse uno mismo para ser lo mejor posible'],
+  [28, 'no es posible que acertemos los que creemos que estar muerto es un mal'], [30, 'al hombre bueno no le puede pasar nada malo, ni vivo ni muerto'],
+  [30, 'Pero ya es hora de irse: yo, a morir; vosotros, a vivir. Quién de nosotros va a algo mejor, nadie lo sabe, salvo el dios']];
+function fraseDelDia(){
+  const ok = FRASES.filter(([n, t]) => { const p = PARTES.find(x => x.n === n); return p && (p.v3 || []).join(' ').includes(t); }); if(!ok.length) return '';
+  const hoy = new Date(), dia = Math.floor(Date.UTC(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()) / 864e5), [n, t] = ok[dia % ok.length];
+  return `<figure class="frase-dia"><blockquote>«${esc(t.charAt(0).toUpperCase() + t.slice(1))}».</blockquote><figcaption><a href="#/apologia/leer/${n}">Platón, <i>Apología de Sócrates</i> · parte ${n}</a></figcaption></figure>`;
+}
+const ROSA_PARTES = '<img class="punta" src="emblema.png" alt="" style="clip-path:polygon(50.0% 50.5%,15.6% -32.6%,50.0% -39.5%,84.4% -32.6%);--dx:0.000;--dy:-1.000"><img class="punta" src="emblema.png" alt="" style="clip-path:polygon(50.0% 50.5%,84.4% -32.6%,113.6% -13.1%,133.1% 16.1%);--dx:0.707;--dy:-0.707"><img class="punta" src="emblema.png" alt="" style="clip-path:polygon(50.0% 50.5%,133.1% 16.1%,140.0% 50.5%,133.1% 84.9%);--dx:1.000;--dy:0.000"><img class="punta" src="emblema.png" alt="" style="clip-path:polygon(50.0% 50.5%,133.1% 84.9%,113.6% 114.1%,84.4% 133.6%);--dx:0.707;--dy:0.707"><img class="punta" src="emblema.png" alt="" style="clip-path:polygon(50.0% 50.5%,84.4% 133.6%,50.0% 140.5%,15.6% 133.6%);--dx:0.000;--dy:1.000"><img class="punta" src="emblema.png" alt="" style="clip-path:polygon(50.0% 50.5%,15.6% 133.6%,-13.6% 114.1%,-33.1% 84.9%);--dx:-0.707;--dy:0.707"><img class="punta" src="emblema.png" alt="" style="clip-path:polygon(50.0% 50.5%,-33.1% 84.9%,-40.0% 50.5%,-33.1% 16.1%);--dx:-1.000;--dy:0.000"><img class="punta" src="emblema.png" alt="" style="clip-path:polygon(50.0% 50.5%,-33.1% 16.1%,-13.6% -13.1%,15.6% -32.6%);--dx:-0.707;--dy:-0.707"><img class="nucleo" src="emblema.png" alt="" style="clip-path:circle(17% at 50% 50.5%)">';
+let ROSA = false;
+function portada(){
+  setTimeout(() => { ROSA = true; }, 0);
+  $('#app').innerHTML = `
+  <article class="entrada">
+    <header class="portal${ROSA ? '' : ' gira'}">
+      <h1 class="nombre lockup"><span class="lk-arriba">Biblioteca</span><span class="lk-fila"><span>Gervas</span><span class="rosa" aria-hidden="true"><img class="emblema" src="emblema.png" width="144" height="148" alt="">${ROSA_PARTES}</span><span>Goyanes</span></span></h1>
+    </header>
+    <section class="bloque presenta">
+      <p class="destacado">Los clásicos de la literatura, para los jóvenes de hoy.</p>${APOYO.url ? `
+      <div class="apoyo-portada"><p>Esta biblioteca es un regalo para la juventud.<br>Forma parte de este regalo.</p><p><a class="boton" href="#/apoyar">Apoyar</a></p></div>` : ''}
+    </section>
+    <nav class="opciones par" aria-label="Por dónde seguir">
+      <a href="#/proyecto"><span class="eti">El proyecto</span><span>Cómo está hecho.</span><span class="ir">Leer</span></a>
+      <a href="#/por-que"><span class="eti">Por qué lo hago</span><span>De dónde nace.</span><span class="ir">Leer</span></a>
+    </nav>
+    <section class="vitrina" aria-label="Autores y obras">
+      <a class="eti ir-obras" href="#/obras">Autores y obras</a>
+      <div class="pista" tabindex="0" aria-label="Portadas: desliza o usa las flechas para verlas">${[...OBRAS.map(o => [o, false]), ...PROXIMAS.map(o => [o, true])].map(([o, pr]) => `<a class="tapa${pr ? ' proxima' : ''}" href="#/obras" draggable="false" aria-label="${esc(o.titulo)}${pr ? ', próximamente' : ''}: ver autores y obras">${cubierta(o)}</a>`).join('')}</div>
+      <p class="pie-vitrina"><button type="button" class="flecha" data-d="-1" aria-label="Portada anterior">‹</button><span class="estado" aria-live="polite"></span><button type="button" class="flecha" data-d="1" aria-label="Portada siguiente">›</button></p>
+    </section>
+  </article>
+`;
+  const r = $('.portal .rosa'); if(r) r.addEventListener('click', () => { r.classList.remove('abre'); void r.offsetWidth; r.classList.add('abre'); setTimeout(() => r.classList.remove('abre'), 1400); });
+  const v = $('.vitrina');
+  v.addEventListener('click', e => { if(e.target.closest('.flecha')) return; MODO = 'autores'; if(!e.target.closest('a')) location.hash = '#/obras'; });
+  carrusel(v.querySelector('.pista'), v.querySelectorAll('.flecha'), v.querySelector('.estado'));
+}
+
+function carrusel(pista, flechas, estado){
+  if(!pista) return;
+  const tapas = [...pista.children], n = tapas.length, quieta = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pos = 0, meta = 0, anim = 0, arrastre = null, movido = false;
+  const rel = i => { let r = ((i - pos) % n + n) % n; if(r > n / 2) r -= n; return r; };
+  const pinta = () => {
+    const paso = tapas[0].offsetWidth * 0.9;
+    tapas.forEach((t, i) => {
+      const r = n > 1 ? rel(i) : 0, a = Math.abs(r);
+      t.style.transform = `translateX(${r * paso}px) scale(${1 - Math.min(1, a) * (1 - 0.618)})`;
+      t.style.opacity = String(a <= 1 ? 1 - a * 0.45 : Math.max(0, 0.55 - (a - 1) * 0.55));
+      t.style.zIndex = String(10 - Math.round(a * 2));
+      t.style.pointerEvents = a < 1.5 ? '' : 'none';
+      t.tabIndex = a < 0.5 ? 0 : -1;
+    });
+    const k = ((Math.round(pos) % n) + n) % n;
+    if(estado) estado.textContent = tapas[k].classList.contains('proxima') ? 'Próximamente' : '';
+  };
+  const corre = () => {
+    const d = meta - pos;
+    if(Math.abs(d) < 0.001 || quieta){ pos = meta; pinta(); anim = 0; return; }
+    pos += d * 0.18; pinta(); anim = requestAnimationFrame(corre);
+  };
+  const ve = m => { meta = m; if(!anim) anim = requestAnimationFrame(corre); };
+  flechas.forEach(b => b.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); ve(Math.round(meta) + Number(b.dataset.d)); }));
+  pista.addEventListener('keydown', e => { if(e.key === 'ArrowLeft' || e.key === 'ArrowRight'){ e.preventDefault(); ve(Math.round(meta) + (e.key === 'ArrowRight' ? 1 : -1)); } });
+  pista.addEventListener('pointerdown', e => {
+    arrastre = {x: e.clientX, y: e.clientY, p: pos, id: e.pointerId, h: [[e.timeStamp, pos]]}; movido = false;
+    cancelAnimationFrame(anim); anim = 0; meta = pos;
+  });
+  addEventListener('pointermove', e => {
+    if(!arrastre || e.pointerId !== arrastre.id) return;
+    const dx = e.clientX - arrastre.x;
+    if(!movido && Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(e.clientY - arrastre.y)){ movido = true; try { pista.setPointerCapture(arrastre.id); } catch(_){} }
+    if(movido){ pos = arrastre.p - dx / (tapas[0].offsetWidth * 0.9); meta = pos; arrastre.h.push([e.timeStamp, pos]); if(arrastre.h.length > 6) arrastre.h.shift(); pinta(); }
+  });
+  const rueda = v => {
+    let t0 = performance.now();
+    const paso = t => { const dt = Math.min(48, t - t0); t0 = t; pos += v * dt; v *= Math.pow(0.94, dt / 16); pinta();
+      if(Math.abs(v) < 0.0012){ anim = 0; ve(Math.round(pos + v * 120)); return; } anim = requestAnimationFrame(paso); };
+    anim = requestAnimationFrame(paso);
+  };
+  const suelta = e => {
+    if(!arrastre || (e && e.pointerId !== arrastre.id)) return;
+    const h = arrastre.h, ult = h[h.length - 1], pri = h.find(x => ult[0] - x[0] < 120) || h[0]; arrastre = null;
+    if(!movido) return;
+    const v = ult[0] > pri[0] && performance.now() - ult[0] < 100 ? (ult[1] - pri[1]) / (ult[0] - pri[0]) : 0;
+    if(Math.abs(v) > 0.002 && !quieta) rueda(Math.max(-0.03, Math.min(0.03, v))); else ve(Math.round(pos));
+  };
+  addEventListener('pointerup', suelta); addEventListener('pointercancel', suelta);
+  pista.addEventListener('click', e => { if(movido){ e.preventDefault(); e.stopPropagation(); movido = false; } }, true);
+  let giro = 0, tr;
+  pista.addEventListener('wheel', e => { if(Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); giro += e.deltaX; clearTimeout(tr);
+    tr = setTimeout(() => { giro = 0; }, 200); if(Math.abs(giro) > 60){ ve(Math.round(meta) + Math.sign(giro)); giro = 0; } }, {passive: false});
+  addEventListener('resize', pinta);
+  pinta();
+}
+
+function paginaObras(){
+  const filtro = `<div class="filtro" role="group" aria-label="Ver por">
+      <button data-m="autores" aria-pressed="${MODO === 'autores'}">Por autor</button>
+      <button data-m="obras" aria-pressed="${MODO === 'obras'}">Por obra</button></div>`;
+  $('#app').innerHTML = `
+  <section class="coleccion pagina">
+    <h1 class="titulo-pagina">Autores y obras</h1>
+    ${filtro}
+    <div class="estante" id="estante">${estante()}</div>
+  </section>
+`;
+  document.querySelectorAll('.filtro button').forEach(b => b.onclick = () => {
+    MODO = b.dataset.m;
+    document.querySelectorAll('.filtro button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    $('#estante').innerHTML = estante();
+  });
+}
+
+function paginaAutor(id){
+  const a = [...autoresVisibles(), ...autoresProximos()].find(x => x.id === id); if(!a) return portada();
+  const obras = OBRAS.filter(o => o.autor === id), proximas = PROXIMAS.filter(o => o.autor === id);
+  $('#app').innerHTML = `
+  <section class="ficha-autor"><figure class="retrato-grande" style="margin:0">${comparador(a)}<figcaption class="pie-foto">${refVisible(a) && a.pie_ref && a.credito ? `${esc(a.pie_ref)} ${a.credito}` : esc(a.pie)}</figcaption></figure>
+    <div><p class="eti">Autor</p><h1>${esc(a.nombre)}</h1><p class="fechas">${esc(a.fechas)}</p><p>${esc(a.nota)}</p>${a.humano ? `<p>${a.humano}</p>` : ''}</div></section>
+  <section class="seccion"><p class="eti">${obras.length + proximas.length === 1 ? 'Su obra' : 'Sus obras'}</p><div class="estante">${obras.map(fichaObra).join('')}${proximas.map(fichaProxima).join('')}</div></section>`;
+}
+
+function noExiste(){
+  document.title = 'Esta página no existe · Biblioteca Gervas Goyanes';
+  $('#app').innerHTML = `<section class="no-existe"><p class="eti">Esta página no existe</p><h1>Quizá se ha movido, o el enlace está mal escrito.</h1>
+    <p><a class="boton" href="#/">Volver al principio</a></p><p class="desde-principio"><a href="#/obras">o ver los autores y las obras</a></p></section>`;
+}
+function paginaObraPrep(id){
+  const o = OBRAS.find(x => x.id === id); if(!o) return noExiste(); const a = autorDe(o);
+  $('#app').innerHTML = `
+  <section class="ficha-autor"><span class="ficha">${cubierta(o)}</span><div>
+    <p class="eti"><a href="#/autor/${a.id}">${esc(a.nombre)}</a></p><h1>${esc(o.titulo)}</h1><p class="fechas">En preparación</p><p>${esc(o.desc)}</p>
+    <a class="volver" href="#/obras">Todas las obras</a></div></section>`;
+}
+
+function proyecto(){
+  $('#app').innerHTML = `<article class="texto-largo">
+    <h1>El proyecto</h1>
+    <p class="cita">«Que las ideas no mueran.»</p>
+    <p>Este proyecto lleva los clásicos de la literatura al español de hoy. Es un regalo para la juventud.</p>
+    <p>No es un resumen ni una adaptación. No se quita nada y no se añade nada. Cambia la forma, y solo donde la forma impide llegar a la idea.</p>
+    <p>Empieza con la <i>Apología de Sócrates</i>, de Platón: el discurso con el que Sócrates se defendió ante el tribunal que lo condenó a muerte. Llevo trabajando en ella desde agosto de 2026. Vendrán más obras y más autores, y todas se harán igual. Los ejemplos de esta página salen de esta primera.</p>
+    <p>Cada obra se lee de tres maneras: el original, en su lengua; la traducción fiel, frase a frase, tan cerca del original como aguanta el español; y la versión de hoy, lo mismo dicho como lo diríamos ahora. En cualquier pasaje se puede pasar de una a otra.</p>
+    <p class="eti">Así empieza la <i>Apología de Sócrates</i></p>
+    <div class="muestra">${MUESTRA.map(([e, t, l]) => `<div><p class="eti">${e}</p><p${l ? ` lang="${l}"` : ''}>${t}</p></div>`).join('')}</div>
+    <p>La versión de hoy tiene una sola regla: tiene que seguir siendo el mismo texto. Es lo que el autor diría si hablara hoy a un joven. La idea va entera, y la voz es la suya, ni más culta ni más coloquial. Se cambia lo mínimo. Ante la duda, no se cambia.</p>
+    <p class="ejemplo">Sócrates jura «por el perro», en vez de por un dios. La versión de hoy lo deja así. Es suyo.</p>
+    <p>Cumplir esa regla lleva trabajo, y el trabajo empieza antes de traducir. Se parte de la mejor edición crítica libre de derechos, comprobada letra a letra contra su origen. Después, la obra se divide en partes que se sostienen solas, un argumento o un episodio, para trabajar y revisar cada una entera.</p>
+    <p class="ejemplo">En la <i>Apología</i>: el texto griego de John Burnet (Oxford, 1900). 8.749 palabras, en 30 partes.</p>
+    <p>Primero se traduce fiel, frase a frase, sin mirar otras traducciones. De cada palabra queda escrito cómo va en español y por qué.</p>
+    <p class="ejemplo">En la <i>Apología</i>, ese registro tiene más de 1.500 filas.</p>
+    <p>Solo entonces se compara con quienes ya se enfrentaron a esas frases. Este proyecto no sustituye a los especialistas: se apoya en ellos. Lo que vieron se adopta, con su nombre. Lo que escribieron no se copia.</p>
+    <p class="ejemplo">En la <i>Apología</i>: los comentarios de Burnet y de Adam, y las traducciones de Calonge, Vigo, Azcárate y Jowett.</p>
+    <p>En ese camino aparecen las palabras que cargan con el pensamiento del autor. Esas no se cambian por otras más cómodas, ni siquiera en la versión de hoy. Cada una tiene su ficha.</p>
+    <p class="ejemplo">En la <i>Apología</i> hay 53. «Virtud» suena hoy antigua, pero es una de ellas: en griego, <i>areté</i>. Se queda, y el glosario explica qué quería decir.</p>
+    <p>Con todo eso delante se hace la versión de hoy. Parte de la fiel y cambia solo lo necesario, y cada cambio queda anotado con su motivo.</p>
+    <p class="ejemplo">En la <i>Apología</i>, más de 1.600 cambios, uno por uno.</p>
+    <p>Donde un error puede pasar por mejora (un juramento, una ironía, un doble sentido), esas expresiones se revisan una a una. Y cada parte se traduce dos veces, por separado. Si no coinciden y el fallo es del método, se corrige el método.</p>
+    <p>Lo que el texto da por sabido, lo explica el glosario.</p>
+    <p class="ejemplo">En la <i>Apología</i>, 117 entradas. Qué era el Pritaneo. Qué es un tábano, y por qué Sócrates se compara con uno.</p>
+    <p>Por último, leo cada parte con las tres versiones delante y, si no la apruebo según el criterio de este proyecto, no se publica.</p>
+    <p>Todo esto queda a la vista. Cada parte lleva sus notas y sus registros en «Cómo se ha hecho», y lo que vale para toda la obra está en «Fuentes y decisiones» y en el glosario. Cualquier decisión se puede comprobar.</p>
+    <p>Por eso la web es el taller, y el libro, el resultado. El libro, en EPUB o en PDF, lleva solo la versión de hoy, sin notas: tiene que entenderse solo.</p>
+    <p>Este trabajo se lo debo a los especialistas que dedicaron su vida a estos textos; sus nombres van en cada parte. Y a Jonathan Bennett (1930-2024), filósofo. Desde 2003 hasta su muerte hizo en inglés versiones de los clásicos de la filosofía moderna que se pudieran leer sin simplificarlos. Conocí su trabajo con este proyecto ya en marcha, y fue una confirmación.</p>
+    <p>Nada queda cerrado. Si aprendo a decirlo mejor, sale una edición nueva, con su fecha y el porqué de cada cambio. Y cada obra mejora el método de la siguiente.</p>
+    <p class="mas"><a href="#/por-que">Por qué lo hago</a></p>
+  </article>`;
+}
+
+function porQue(){
+  $('#app').innerHTML = `<article class="texto-largo">
+    <h1>Por qué lo hago</h1>
+    <figure class="foto-yo"><span class="retrato"><img src="retratos/carlos.webp" alt="Gervas" width="466" height="582"></span></figure>
+    <p>Cuando nací, el 15 de octubre de 2003, me llamaron Carlos. Ahora mis amigos me llaman Gervas. Estudio psicología en la UCAV y magisterio en la EUM Fray Luis de León, en Valladolid.</p>
+    <p>Mi abuela, María Pilar Goyanes, fue bibliotecaria en el Archivo de Simancas durante cuarenta años, entre papeles que guardan casi cinco siglos de nuestra historia. El amor por los libros lo heredé de ella. Y los libros hicieron el resto: me educaron, me enseñaron a pensar y me dieron palabras para lo que no sabía decir.</p>
+    <p>También me dieron las preguntas que casi nadie dice en voz alta. Que vamos a morir. Que el tiempo se acaba y hay que decidir qué hacer con él. Qué es una vida buena. Por qué sufrimos.</p>
+    <p>Pronto vi que no era el primero en hacérmelas. Otros se las hicieron hace siglos y dejaron escrito lo que encontraron; Sócrates prefirió morir a dejar de preguntar. Leer a esta gente no da respuestas hechas, porque el camino lo hace cada uno. Pero desde los hombros de un gigante se ve más lejos.</p>
+    <p>Quise compartirlo, y regalé clásicos a mis amigos. Los abrían, chocaban con la lengua y los cerraban. No les faltaba interés: les fallaba la forma. Se quedaban a un palmo de los diamantes. Y es que a los jóvenes no nos falta sed. Nos sobra ruido. Un clásico siempre costará, pero ese esfuerzo tiene que ir a pensar, no a descifrar.</p>
+    <p>Por eso hago esto: llevar los clásicos al español de hoy sin tocar la idea, porque cada palabra pesa y guía cómo pensamos. No soy un experto. Soy un lector que hace de puente, apoyado en quienes saben más que yo. Se lo debo a los libros. Y a mi abuela: que lo escrito no se pierda.</p>
+    <p>No tengo prisa: lo bien hecho no tiene fecha. Y si no lo termino yo, que otro siga y lo haga mejor.</p>
+    <p>Creo que hay una providencia en todo, también en el dolor; sin invierno, el verano no sería lo mismo. Con este proyecto siento cómo se cumple en mi vida. Si a una sola persona le da claridad, ha merecido la pena.</p>
+    <p class="mas">Si valoras este trabajo, <a href="#/apoyar">apóyalo</a>.</p>
+    <p class="mas"><a href="#/proyecto">Cómo lo hago: el proyecto</a></p>
+  </article>`;
+}
+
+function docentes(){
+  document.title = 'Para docentes · Biblioteca Gervas Goyanes';
+  $('#app').innerHTML = `<article class="texto-largo">
+    <h1>Para docentes</h1>
+    <p>Si das Filosofía, Lengua o Clásicas, esta Biblioteca también es para tu clase. Es de libre acceso, sin registro y sin publicidad, y lo seguirá siendo.</p>
+    <p>Cada parte de la obra está en tres versiones: el original; una traducción fiel, frase a frase; y una versión en el español de hoy. Se pasa de una a otra con un toque, así que en clase se puede leer en la de hoy y, cuando una frase importa, ver cómo lo dice el original.</p>
+    <p>En «Cómo se ha hecho» está el porqué de cada decisión, palabra por palabra. Sirve para enseñar que traducir es elegir, y que cada elección tiene un motivo.</p>
+    <p class="destacado">Algunas ideas para clase</p>
+    <ul class="ideas">
+      <li>Leer el interrogatorio a Meleto (<a href="#/apologia/leer/10">partes 10 a 13</a>) como ejemplo de cómo se construye y se desmonta un argumento.</li>
+      <li>Pensar qué quiere decir que <a href="#/apologia/leer/25">«una vida sin examen no es vida para un hombre»</a>.</li>
+      <li>Comparar en un pasaje la traducción fiel con la versión de hoy y discutir qué se gana y qué se pierde.</li>
+      <li>Buscar en el <a href="#/apologia/glosario">glosario</a> quiénes eran los que aparecen en el juicio.</li>
+    </ul>
+    <p>Cada parte tiene su propia dirección, para enlazarla en el aula virtual, y la obra entera se puede descargar en EPUB y en PDF.</p>
+    <p>Puedes proyectarla, imprimirla y repartirla en clase tal cual, citando la fuente. Si quieres adaptar un fragmento o tienes una sugerencia, escríbeme a <a href="mailto:biblioteca@gervasgoyanes.com">biblioteca@gervasgoyanes.com</a>. Me alegrará saber que se lee en tu clase.</p>
+    <p class="centro" style="margin-top:var(--e6)"><a class="boton" href="#/apologia">Ir a la Apología</a></p>
+  </article>`;
+}
+function apoyar(){
+  $('#app').innerHTML = `<article class="texto-largo">
+    <h1>Apoyar el proyecto</h1>
+    <p>Todo esto es de libre acceso, y lo seguirá siendo. Las obras se leen y se descargan sin coste, sin registro y sin publicidad. Es un regalo: quiero que cualquiera pueda llegar a ellas, sobre todo los jóvenes.</p>
+    <p>Pero hacerlo bien cuesta. Sobre todo, tiempo: cada obra son muchas horas de lectura, de trabajo y de revisión, y ese tiempo no vuelve. También hay gastos: los libros y las ediciones que consulto, y mantener la web.</p>
+    <p>Si valoras este trabajo y quieres que siga, forma parte de este regalo. Con lo que quieras, cuando quieras.</p>
+    ${APOYO.url ? `<p class="centro" style="margin-top:var(--e6)"><a class="boton" href="${APOYO.url}" rel="noopener">Apoyar</a></p>` : ''}
+    <p class="centro gris" style="margin-top:var(--e5)">Gracias.</p>
+  </article>`;
+}
+
+function avisoLegal(){
+  $('#app').innerHTML = `<article class="texto-largo">
+    <h1>Aviso legal y privacidad</h1>
+    <h2>Quién está detrás</h2>
+    <p>Esta web es de Gervas Goyanes. Para cualquier cosa: biblioteca@gervasgoyanes.com.</p>
+    <h2>Qué es</h2>
+    <p>Una biblioteca de clásicos de la literatura en el español de hoy. Todo se lee y se descarga sin coste, sin registro y sin publicidad. Aquí no se vende nada.</p>
+    <h2>Las aportaciones</h2>
+    <p>Quien quiera puede apoyar el proyecto desde «Apoyar». Es una aportación voluntaria, sin nada a cambio, y se hace en Ko-fi, con sus propias condiciones. Esta web no recibe ni guarda ningún dato de pago.</p>
+    <h2>Los textos y las imágenes</h2>
+    <p>La traducción, las notas y la edición tienen licencia <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es" rel="license noopener">CC BY-NC-ND 4.0</a>: se pueden copiar y compartir tal cual, citando la fuente y sin uso comercial. Para traducirlas, adaptarlas o usarlas con fines comerciales, escribe al correo de arriba. El texto griego, de la edición de John Burnet (1900), es de dominio público, como los grabados de las cubiertas. Las demás imágenes llevan su crédito donde aparecen.</p>
+    <h2>Privacidad</h2>
+    <p>Esta web no usa cookies ni estadísticas, no carga nada de otras webs y no te pide ningún dato. Solo guarda en tu propio navegador por dónde vas leyendo, qué partes has leído, las frases que subrayas y cómo prefieres ver el texto (la versión, el tamaño de letra y el fondo), para que puedas seguir otro día, y una copia de la web para leer sin conexión; nada de eso sale de tu navegador y lo puedes borrar desde sus ajustes. La aloja GitHub Pages, que registra la dirección IP de cada visita por seguridad, como hacen los servidores. Si escribes al correo, tu dirección y tu mensaje se usan solo para contestarte y no se ceden a nadie. Puedes pedir que se borren escribiendo a la misma dirección.</p>
+    <h2>Enlaces</h2>
+    <p>Los enlaces a otras webs, como Ko-fi o Creative Commons, llevan a páginas que no dependen de esta.</p>
+  </article>`;
+}
+
+function sugerencias(obra, parte){
+  const opts = OBRAS.map(o => `<option value="${o.id}" ${o.id === obra ? 'selected' : ''}>${esc(o.titulo)} · ${esc(autorDe(o).nombre)}</option>`).join('');
+  $('#app').innerHTML = `<article class="texto-largo">
+    <h1>Sugerencias</h1>
+    <p>Este trabajo está abierto a mejoras. Si una frase te suena mal, crees que una palabra dice otra cosa en el original, echas en falta una obra o tienes cualquier otro parecer, cuéntamelo.</p>
+    <p>Cada sugerencia se lee y se estudia con el mismo método que el resto del trabajo. Si sirve, entra en la siguiente edición, con la fecha, el porqué del cambio y, si quieres, tu nombre.</p>
+    <form class="sug">
+      <label>Sobre qué<select name="tipo">
+        <option value="traduccion" selected>Un pasaje de una traducción</option>
+        <option value="decision">Una decisión de la tabla</option>
+        <option value="obra">Una obra o un autor que echas en falta</option>
+        <option value="otra">Otra cosa</option></select></label>
+      <label>Obra<select name="obra"><option value="">—</option>${opts}</select></label>
+      <label>Parte o pasaje <span>(opcional)</span><input name="parte" value="${parte ? esc('Parte ' + parte) : ''}" placeholder="Por ejemplo: parte 6, «según el dios»"></label>
+      <label>Tu sugerencia<textarea name="texto" rows="7" required placeholder="Qué cambiarías y por qué. Si es sobre el original, cita las palabras."></textarea></label>
+      <label>Nombre <span>(opcional, por si quieres que aparezca en el registro de cambios)</span><input name="nombre"></label>
+      <label>Correo <span>(opcional, solo para responderte)</span><input name="correo" type="email"></label>
+      <button type="submit">Enviar sugerencia</button>
+      <p class="hecho" hidden>En la maqueta no se envía nada: falta decidir por dónde llegarán las sugerencias.</p>
+    </form>
+  </article>`;
+}
+
+
+let ACTUAL = 1;
+let ID = 'apologia', O = null;
+const DATOS = {};
+const obraDe = id => OBRAS.find(o => o.id === id);
+const lengua = () => 'griego';
+const clave = k => ID === 'apologia' ? k : k + '.' + ID;
+const PEST = [['leer','Leer'],['como','Cómo se ha hecho'],['obra','Fuentes y decisiones'],['glosario','Glosario'],['descargar','Descargar']];
+const conParte = k => ['leer', 'versiones', 'como'].includes(k);
+const enlacePest = k => `#/${ID}/${k}${conParte(k) ? '/' + ACTUAL : ''}`;
+function marcarParte(n){
+  ACTUAL = n;
+  document.querySelectorAll('nav.obra a').forEach(a => a.href = enlacePest(a.dataset.k));
+  document.querySelectorAll('.indice li a').forEach(a => a.classList.toggle('activo', a.dataset.n == n));
+  const sel = $('.indice select'); if(sel) sel.value = n;
+  const d = $('.barra .donde'); if(d) d.textContent = donde(location.hash.split('/')[2] || 'leer');
+  document.querySelectorAll('.capa-partes a').forEach(a => a.classList.toggle('activo', a.dataset.n == n));
+  document.querySelectorAll('.capa-secciones a').forEach(a => a.href = enlacePest(a.dataset.k));
+  centrarIndice();
+}
+function centrarIndice(){
+  const ind = $('.indice'), act = $('.indice li a.activo');
+  if(ind && act && ind.scrollHeight > ind.clientHeight) ind.scrollTop = act.offsetTop - ind.clientHeight / 3;
+}
+const colofon = p => `<p class="colofon">${esc(autorDe(O).nombre)}, <i>${esc(O.titulo)}</i> · parte ${p.n}, ${esc(p.titulo)} · gervasgoyanes.com/biblioteca · impreso el ${new Date().toLocaleDateString('es-ES')}</p>`;
+const duracion = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ' ' + (m % 60) + ' min' : ''}`;
+const queda = p => { const i = PARTES.findIndex(x => x.n === p.n); return PARTES.slice(i + 1).reduce((t, x) => t + minutos(x), 0); };
+const finObra = () => { const sig = PROXIMAS.find(x => x.id !== ID), a = sig && autorDe(sig), g = O.grabado;
+  return `<section class="fin-obra"><p class="eti">Fin</p>${g ? `<figure class="grabado-fin"><img src="${g.src}" alt="${g.alt || 'El tábano de la cubierta'}" ${g.alto ? `style="width:auto;height:${g.alto}px"` : 'width="89"'} loading="lazy">
+    <blockquote>«${esc(g.cita)}».</blockquote><figcaption><a class="eti" href="#/${ID}/leer/${g.parte}">Parte ${g.parte} · ${g.pag}</a></figcaption></figure>` : ''}<p class="destacado">Has terminado la <i>${esc(O.titulo)}</i>.</p>
+    <p><a href="#/${ID}/descargar">Llevártela entera</a>, para leerla de corrido cuando quieras${sig ? `. Y lo próximo, en preparación: <i>${esc(sig.titulo)}</i>, de <a href="#/autor/${a.id}">${esc(a.nombre)}</a>` : ''}.</p>
+    ${APOYO.url ? `<p class="gris">Si te ha acompañado, puedes <a href="#/apoyar">apoyar el proyecto</a>.</p>` : ''}</section>`; };
+function pasos(vista, p){
+  const i = PARTES.findIndex(x => x.n === p.n), a = PARTES[i - 1], b = PARTES[i + 1];
+  const resto = vista === 'leer' ? (b ? `<p class="queda">Te quedan ${duracion(queda(p))} para terminar la obra.</p>` : finObra()) : '';
+  return resto + `<nav class="pasos" aria-label="Partes vecinas">${a ? `<a href="#/${ID}/${vista}/${a.n}"><span class="eti">← Anterior</span><span>${a.n}. ${esc(a.titulo)}</span></a>` : '<span></span>'}${b ? `<a href="#/${ID}/${vista}/${b.n}"><span class="eti">Siguiente →</span><span>${b.n}. ${esc(b.titulo)}</span></a>` : '<span></span>'}</nav>`;
+}
+let VERSION = 'v3';
+function cabeceraObra(activa){
+  const pest = PEST;
+  return `
+  <section class="cabecera">
+    <p class="eti"><a href="#/autor/${autorDe(O).id}">${esc(autorDe(O).nombre)}</a></p>
+    <h1><a href="#/${ID}">${esc(O.titulo)}</a></h1>
+    <p class="sub">En el español de hoy, con el ${lengua()} y cada decisión a la vista</p>
+  </section>
+  <nav class="obra" aria-label="Dentro de la obra">${pest.map(([k, t]) => `<a data-k="${k}" href="${enlacePest(k)}" class="${k === activa ? 'activo' : ''}"${k === activa ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
+  <div class="barra"><span class="donde">${donde(activa)}</span><button class="abrir-indice" type="button" aria-expanded="false" aria-controls="capa-indice">Partes y secciones</button></div>
+  <div class="capa" id="capa-indice" hidden>
+    <div class="capa-cabeza"><span class="eti">${esc(O.titulo)}</span><button class="cerrar-indice" type="button">Cerrar</button></div>
+    <nav class="capa-secciones" aria-label="Dentro de la obra">${pest.map(([k, t]) => `<a data-k="${k}" href="${enlacePest(k)}"${k === activa ? ' class="activo" aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
+    <p class="eti capa-titulo">Partes</p>
+    <ol class="capa-partes">${PARTES.map(p => `<li><a data-n="${p.n}" href="#/${ID}/${conParte(activa) ? activa : 'leer'}/${p.n}" class="${p.n == ACTUAL ? 'activo' : ''}${leida(p.n)}"><span>${p.n}</span><span>${esc(p.titulo)}</span></a></li>`).join('')}</ol>
+  </div>`;
+}
+function donde(activa){
+  if(!conParte(activa)) return (PEST.find(([k]) => k === activa) || PEST[0])[1];
+  if(activa === 'subrayados') return 'Tus subrayados';
+  if(activa === 'antes') return 'Antes de empezar';
+  if(activa === 'corrido') return 'De corrido';
+  if(activa === 'como') return `Cómo se ha hecho · ${ACTUAL}/${PARTES.length}`;
+  const nombre = {leer: '', versiones: 'Tres versiones · '}[activa];
+  return `${nombre}Parte ${ACTUAL} de ${PARTES.length}`;
+}
+function indice(vista, actual){
+  return `<aside class="indice" aria-label="Partes">
+    <p class="eti">Partes</p>
+    <select aria-label="Ir a la parte" data-vista="${vista}">${PARTES.map(p => `<option value="${p.n}" ${p.n == actual ? 'selected' : ''}>${p.n}. ${esc(p.titulo)}</option>`).join('')}</select>
+    <ol>${PARTES.map(p => `<li><a data-n="${p.n}" href="#/${ID}/${vista}/${p.n}" class="${p.n == actual ? 'activo' : ''}${leida(p.n)}"><span>${p.n}</span><span>${esc(p.titulo)}</span></a></li>`).join('')}</ol>
+  </aside>`;
+}
+const rayas = t => t.replace(/(\S)—(?=[\s,.;:»?!)]|$)/g, '$1\u2060—').replace(/(^|\s)—(?=\S)/g, '$1—\u2060');
+const trozo = x => rayas(esc(x)).replace(/\[(\d{1,3}[a-e]?)\]\s?/g, '<span class="st">$1</span>');
+const parrafos = arr => arr.map(x => `<p>${trozo(x)}</p>`).join('');
+const SUGERENCIAS = false;
+const sugerir = p => !SUGERENCIAS ? '' : `<p class="sugerir"><a href="#/sugerencias/${ID}/${p.n}">¿Ves algo mejorable en esta parte?</a></p>`;
+const GUIA = {
+  leer: 'La versión de hoy, de corrido, parte por parte.',
+  versiones: 'La misma parte en la versión de hoy, en la traducción fiel y en el original. Elige una: se mantiene al pasar de parte.',
+  como: 'El trabajo de esta parte: por qué se traduce así cada palabra y qué cambia, y por qué, de la traducción fiel a la versión de hoy. Lo que vale para toda la obra está en «Fuentes y decisiones».',
+};
+const guia = k => `<p class="guia">${GUIA[k]}</p>`;
+const TOCA = matchMedia('(hover: none)').matches ? 'Toca' : 'Pulsa', toca = TOCA.toLowerCase();
+const STEPH = () => O.ref_titulo + (O.glos_ref ? ' ' + TOCA + ' para saber más.' : '');
+const minutos = p => Math.max(1, Math.round((p.v3 || []).join(' ').split(/\s+/).length / 200));
+const etiParte = p => `<div class="linea-parte"><p class="eti">Parte ${p.n} · ${O.glos_ref ? `<a class="steph" href="#/${ID}/glosario/${O.glos_ref}" title="${STEPH()}">${p.paginas}</a>` : `<span class="steph" title="${STEPH()}">${p.paginas}</span>`} · ${minutos(p)} min</p>
+    <span class="herr"><span class="ajustes" role="group" aria-label="Letra y fondo"><span class="a-peq" aria-hidden="true">A</span><input type="range" min="0.9" max="1.3" step="0.05" aria-label="Tamaño de la letra" title="Tamaño de la letra"><span class="a-gr" aria-hidden="true">A</span><button type="button" class="muestra-tema dia" data-t="dia" aria-label="Fondo claro" title="Fondo claro"></button><button type="button" class="muestra-tema noche" data-t="noche" aria-label="Fondo oscuro" title="Fondo oscuro"></button></span><button type="button" class="compartir" data-n="${p.n}">Compartir</button></span></div>`;
+
+function entrada(){
+  const o = O, a = autorDe(o);
+  $('#app').innerHTML = `
+  <section class="entrada-obra">
+    <p class="eti"><a href="#/autor/${a.id}">${esc(a.nombre)}</a></p>
+    <h1>${esc(o.titulo)}</h1>
+    <span class="ficha">${cubierta(o)}</span>
+    <p class="desc">${esc(o.desc)}</p>
+    ${(m => m && m.n > 1 ? `<p><a class="boton ir-seguir" href="#/${ID}/leer/${m.n}">Seguir leyendo · parte ${m.n}</a></p>
+    <p class="desde-principio"><a href="#/${ID}/leer/1">o empezar desde el principio</a></p>` : `<p><a class="boton" href="#/${ID}/leer/1">Empezar a leer</a></p>`)(yaLeia())}
+    <p class="antes">${o.antes ? `<a href="#/${ID}/antes">Antes de empezar: el juicio en un minuto</a> <span aria-hidden="true">·</span> ` : ''}<a href="#/${ID}/corrido">Leerla de corrido</a></p>
+  </section>
+  ${ID === 'apologia' ? mapaDiscurso() : ''}
+  <nav class="opciones caminos-obra" aria-label="Dentro de la obra">
+    <a href="#/${ID}/como/1"><span class="eti">Cómo se ha hecho</span><span>El porqué de cada palabra.</span><span class="ir">Ver</span></a>
+    <a href="#/${ID}/obra"><span class="eti">Fuentes y decisiones</span><span>Las ediciones y las decisiones de toda la obra.</span><span class="ir">Ver</span></a>
+    <a href="#/${ID}/glosario"><span class="eti">Glosario</span><span>Los nombres y las palabras de la época.</span><span class="ir">Ver</span></a>
+    <a href="#/${ID}/descargar"><span class="eti">Descargar</span><span>${LIBRO && O.epub ? 'El libro: la versión de hoy, para leer de corrido.' : 'El libro con la versión de hoy, cuando esté revisada toda la obra.'}</span><span class="ir">Ver</span></a>
+  </nav>
+  ${SUBR.length ? `<p class="tus-subrayados"><a href="#/${ID}/subrayados">Tus subrayados (${SUBR.length})</a></p>` : ''}
+  <section class="partes-obra">
+    <p class="eti">Las ${PARTES.length} partes</p>
+    <ol class="lista-partes">${PARTES.map(p => `<li><a class="${leida(p.n).trim()}" href="#/${ID}/leer/${p.n}"><span>${p.n}</span><span>${esc(p.titulo)}</span></a></li>`).join('')}</ol>
+  </section>`;
+}
+
+const ABIERTO = {};
+const MEM = { get(k){ try{ return JSON.parse(localStorage.getItem('bgg.' + k)); }catch(e){ return null; } },
+  set(k, v){ try{ localStorage.setItem('bgg.' + k, JSON.stringify(v)); }catch(e){} } };
+{ const m = MEM.get('lectura'); if(m && 'v' in m) ABIERTO.leer = m.v; }
+const recordar = y => { if(!PARTES.length) return; const m = MEM.get(clave('lectura')) || {};
+  MEM.set(clave('lectura'), {n: ACTUAL, v: ABIERTO.leer || null, y: y ?? (m.n === ACTUAL ? m.y || 0 : 0)}); };
+const enParte = () => { const a = $('article.parte'); if(!a || !$('.cortes[data-vista="leer"]')) return null;
+  const top = a.getBoundingClientRect().top + scrollY; return Math.max(0, Math.min(1, (scrollY - top) / Math.max(1, a.offsetHeight))); };
+const guardarPos = () => { const y = enParte(); if(y !== null) recordar(y); };
+addEventListener('visibilitychange', () => { if(document.hidden) guardarPos(); });
+addEventListener('pagehide', guardarPos);
+let LEIDAS = new Set(MEM.get('leidas') || []);
+const leida = n => LEIDAS.has(Number(n)) ? ' leida' : '';
+const yaLeia = () => { const m = MEM.get(clave('lectura')); return m && PARTES.some(p => p.n === m.n) ? m : null; };
+const USOS = {}, usos = k => USOS[k] ?? (USOS[k] = MEM.get('cortes.' + k) || 0);
+let SALTAR = false;
+const cortes = () => [['v1', lengua().charAt(0).toUpperCase() + lengua().slice(1)], ['v2', 'Fiel'], ['v3', 'Hoy']];
+const cortesHTML = (vista, items) => `<p class="ayuda-cortes"></p>
+    <div class="cortes" data-vista="${vista}">
+      <div class="rotulos">${items.map(([k, t]) => `<button type="button" data-k="${k}">${t}</button>`).join('')}</div>
+      <div class="hojas">${items.map(([k, , h, lang]) => `<div class="hoja" data-k="${k}"${lang ? ` lang="${lang}"` : ''}>${h}</div>`).join('')}</div>
+    </div>`;
+function versiones(n){
+  const p = PARTES.find(x => x.n == n) || PARTES[0];
+  $('#app').innerHTML = cabeceraObra('leer') + `<div class="dos">${indice('leer', p.n)}<article class="lectura parte">
+    ${etiParte(p)}<h2>${esc(p.titulo)} <a class="como-parte" href="#/${ID}/como/${p.n}">cómo se ha hecho</a></h2>
+    ${cortesHTML('leer', cortes().map(([v, t]) => [v, t, parrafos(p[v]), v === 'v1' ? 'grc' : '']))}${sugerir(p)}${pasos('leer', p)}${colofon(p)}
+  </article></div>`;
+  if(ABIERTO.leer === undefined) ABIERTO.leer = 'v3';
+  abrirCorte(ABIERTO.leer || null, false);
+  centrarIndice();
+  recordar();
+  document.title = `${p.n}. ${p.titulo} · ${O.titulo}`;
+  pintarSubrayados(p.n);
+  marcarGlosario();
+}
+function pintaCortes(T, x){
+  const W = T.clientWidth, H = 5, F = 21, n = x.length - 1, pc = v => (v / W * 100).toFixed(3) + '%';
+  T.querySelectorAll('.hoja').forEach((c, i) => {
+    const x0 = x[i], x1 = x[i + 1];
+    const a = x0 <= 0 ? '#000 0%' : `transparent ${pc(x0 + H)}, #000 ${pc(x0 + H + F)}`;
+    const b = x1 >= W ? '#000 100%' : `#000 ${pc(x1 - H - F)}, transparent ${pc(x1 - H)}`;
+    const m = `linear-gradient(to right, ${a}, ${b})` + (c.classList.contains('apagada') ? ', linear-gradient(to bottom, transparent 0, transparent 34px, #000 89px)' : '');
+    c.style.webkitMaskImage = m; c.style.maskImage = m; });
+  T.querySelectorAll('.rotulos button').forEach((b, i) => { b.style.left = pc(x[i]); b.style.width = pc(x[i + 1] - x[i]); });
+  T._x = x;
+}
+function abrirCorte(v, animar = true, T = $('.cortes')){
+  if(!T) return;
+  const vista = T.dataset.vista, ks = [...T.querySelectorAll('.hoja')].map(c => c.dataset.k), n = ks.length;
+  const cambia = ABIERTO[vista] !== v; ABIERTO[vista] = v;
+  v ? T.dataset.abierto = v : delete T.dataset.abierto; T.querySelectorAll('.hoja').forEach(c => c.classList.toggle('abierta', c.dataset.k === v));
+  const leible = v || (n === 3 ? 'v3' : ks[ks.length - 1]); T.querySelectorAll('.hoja').forEach(c => c.setAttribute('aria-hidden', c.dataset.k !== leible)); if(vista === 'leer' && cambia) recordar();
+  if(!animar){ T.classList.add('quieto'); requestAnimationFrame(() => requestAnimationFrame(() => T.classList.remove('quieto'))); }
+  const W = T.clientWidth, M = parseFloat(getComputedStyle(T).getPropertyValue('--m')) || 0, S = 30, H = 5, F = 21;
+  const w = v ? ks.map(k => k === v ? W - S * (n - 1) : S) : ks.map(() => W / n);
+  const x1 = [0]; w.forEach(d => x1.push(x1[x1.length - 1] + d));
+  T.querySelectorAll('.hoja').forEach((c, i) => { let l = M, r = M;
+    if(v === ks[i]){ if(x1[i] > 0) l = x1[i] + H + F; if(x1[i + 1] < W) r = W - x1[i + 1] + H + F; }
+    c.style.paddingLeft = l + 'px'; c.style.paddingRight = r + 'px'; c.classList.toggle('apagada', !!v && v !== ks[i]); });
+  T.querySelectorAll('.rotulos button').forEach(x => { x.classList.toggle('activo', x.dataset.k === v); x.classList.toggle('estrecho', !!v && x.dataset.k !== v); x.setAttribute('aria-pressed', x.dataset.k === v); });
+  const ay = T.previousElementSibling; if(ay && ay.classList.contains('ayuda-cortes')) ay.hidden = usos(vista) >= 3;
+  if(vista === 'como'){ document.querySelectorAll('.dos-pasos button').forEach(b => { b.classList.toggle('activo', b.dataset.paso === v); b.setAttribute('aria-pressed', b.dataset.paso === v); }); if(ay) ay.hidden = true; }
+  const nom = k => { const b = T.querySelector(`.rotulos button[data-k="${k}"]`); return b ? b.textContent : ''; };
+  const otras = v ? ks.filter(k => k !== v).map(k => `«${nom(k)}»`).join(' o ') : '';
+  if(ay && ay.classList.contains('ayuda-cortes')) ay.textContent = n === 3
+    ? (v ? `Estás leyendo la versión «${nom(v)}». ${TOCA} ${otras} para cambiar, o «${nom(v)}» para ver las tres juntas.` : `El mismo texto en tres versiones: el ${lengua()} original, la traducción fiel y la de hoy. ` + TOCA + ' una para leerla.')
+    : (v ? `Estás viendo «${nom(v)}». ${TOCA} ${otras} para cambiar, o «${nom(v)}» para ver los dos juntos.` : `El trabajo de esta parte, en dos pasos: del ${lengua()} a la traducción fiel, y de la fiel a la de hoy. ` + TOCA + ' uno para verlo.');
+  const x0 = T._x && T._x.length === x1.length ? T._x : x1;
+  if(!animar) return pintaCortes(T, x1);
+  const t0 = performance.now();
+  (function paso(t){ const q = Math.min(1, (t - t0) / 380), e = 1 - Math.pow(1 - q, 3); pintaCortes(T, x0.map((a, i) => a + (x1[i] - a) * e)); if(q < 1) requestAnimationFrame(paso); })(t0);
+}
+addEventListener('click', e => {
+  const T = e.target.closest('.cortes'); if(!T) return;
+  if(String(getSelection()).trim() && e.target.closest('.hoja.abierta')) return;
+  const r = e.target.closest('.rotulos button'); let v = r ? r.dataset.k : null;
+  if(!v){ if(!e.target.closest('.hojas') || !T._x) return; if(e.target.closest('a')) return;
+    const B = T.getBoundingClientRect(), x = e.clientX - B.left; let i = 0; while(i < T._x.length - 2 && x > T._x[i + 1]) i++;
+    v = [...T.querySelectorAll('.hoja')][i].dataset.k;
+  }
+  USOS[T.dataset.vista] = usos(T.dataset.vista) + 1; MEM.set('cortes.' + T.dataset.vista, USOS[T.dataset.vista]);
+  abrirCorte(v === ABIERTO[T.dataset.vista] ? null : v, true, T);
+});
+
+addEventListener('resize', () => { const T = $('.cortes'); if(T) abrirCorte(ABIERTO[T.dataset.vista] || null, false, T); });
+addEventListener('click', e => { const b = e.target.closest('.dos-pasos button'); if(!b) return; const T = $('.cortes[data-vista="como"]'); if(T && ABIERTO.como !== b.dataset.paso) abrirCorte(b.dataset.paso, true, T); });
+
+const FUENTES = `
+  <p>Todo lo que se ha usado para esta obra, y para qué.</p>
+  <h3>El original</h3>
+  <p>John Burnet (ed.), <i>Platonis Opera</i>, tomo I, Oxford Classical Texts (Oxford, 1900). Es la edición crítica de referencia y está libre de derechos. Se toma del Portal de la Lengua Griega (Centro de la Lengua Griega, greek-language.gr), que la reproduce por páginas de Stephanus. Cada parte se copia y se comprueba letra por letra contra esa página.</p>
+  <h3>La traducción fiel</h3>
+  <p>Propia, hecha desde cero frase a frase sobre el griego de Burnet, sin mirar otras traducciones.</p>
+  <h3>Comentarios consultados</h3>
+  <ul>
+    <li>John Burnet, <i>Plato's Euthyphro, Apology of Socrates, and Crito</i> (Oxford, 1924). Notas al texto griego.</li>
+    <li>James Adam, <i>Platonis Apologia Socratis</i> (Cambridge, 1891). Notas al texto griego.</li>
+  </ul>
+  <h3>Traducciones con las que se compara</h3>
+  <ul>
+    <li>Julio Calonge, <i>Apología de Sócrates</i>, en Platón, <i>Diálogos I</i> (Biblioteca Clásica Gredos, 1981).</li>
+    <li>Alejandro G. Vigo, <i>Apología de Sócrates</i> (Editorial Universitaria).</li>
+    <li>Patricio de Azcárate, <i>Obras completas de Platón</i>, tomo I (Madrid, 1871).</li>
+    <li>Benjamin Jowett, <i>The Dialogues of Plato</i>, 3.ª ed. (Oxford, 1892).</li>
+  </ul>
+  <p>De las obras con derechos se usa su conocimiento y se cita su elección; no se reproduce su texto. Las comparaciones se hacen después de la traducción fiel y antes de cerrar la de hoy.</p>
+  <h3>Coincidencias con otras traducciones</h3>
+  <p>Al terminar, la traducción fiel y la de hoy se compararon palabra por palabra con las de Calonge y Vigo. Las coincidencias largas se revisaron una a una. Casi todas las pone el griego, que solo se puede decir de esa manera. Las pocas que son una elección tienen su porqué en las notas de cada parte. No se cambió nada solo por coincidir: una buena traducción no se empeora para que no se parezca a otra.</p>`;
+
+function como(n){
+  const p = PARTES.find(x => x.n == n) || PARTES[0];
+  const secs = (p.secciones || []).concat(p.lote || []).filter(x => !x.t.startsWith('Glosario'));
+  const delOriginal = x => x.t.startsWith('Notas de traducción') || x.t.startsWith('Cotejo') || x.t.startsWith('Registro del original');
+  const LEYENDA = {'Registro de cambios': '<p class="clave">Cada fila es un cambio de la traducción fiel a la versión de hoy. «Tras…» son las palabras que van justo antes. «Tipo» dice si el cambio toca una palabra clave de la obra (concepto), una palabra que el autor repite a propósito (hilo) o nada de eso (corriente). «n.º» remite a otra fila de esta misma tabla.</p>'};
+  const bloque = arr => arr.map(x => `<h3>${esc(x.t.replace(/ \((del original|de la traducción fiel)[^)]*\)/, ''))}</h3>${Object.entries(LEYENDA).filter(([k]) => x.t.startsWith(k)).map(([, v]) => v).join('')}${x.h}`).join('');
+  $('#app').innerHTML = cabeceraObra('como') + `<div class="dos">${indice('como', p.n)}<article class="lectura parte">
+    ${etiParte(p)}<h2>${esc(p.titulo)} <a class="como-parte" href="#/${ID}/leer/${p.n}">volver a leer</a></h2>
+    <div class="dos-pasos" role="group" aria-label="Los dos pasos del trabajo"><button type="button" data-paso="a">Original → fiel</button><button type="button" data-paso="b">Fiel → hoy</button></div>
+    ${cortesHTML('como', [['a', 'Original → fiel', '<p class="clave">Cada nota: la palabra griega, cómo va en la traducción fiel, y por qué.</p>' + bloque(secs.filter(delOriginal))], ['b', 'Fiel → hoy', '<p class="clave">Cada nota: lo que cambia de la traducción fiel a la versión de hoy, y por qué.</p>' + bloque(secs.filter(x => !delOriginal(x)))]])}
+    ${(p.lote_en != null && p.lote_en !== p.n) ? `<p class="cont gris" style="padding-left:0">Lo común a este grupo de partes (el mapa del hilo y las expresiones delicadas) está en la <a href="#/${ID}/como/${p.lote_en}">parte ${p.lote_en}</a>.</p>` : ''}
+    ${pasos('como', p)}
+  </article></div>`;
+  if(VIENE !== 'como' || !ABIERTO.como) ABIERTO.como = VIENE === 'leer' && ABIERTO.leer === 'v3' ? 'b' : 'a';
+  abrirCorte(ABIERTO.como || null, false);
+  centrarIndice();
+}
+
+function glosario(){
+  if(GLOS) return GLOS;
+  const vistos = new Map();
+  PARTES.forEach(p => (p.secciones || []).concat(p.lote || []).filter(x => x.t.startsWith('Glosario')).forEach(x => {
+    (x.h.match(/<li>[\s\S]*?<\/li>/g) || []).forEach(li => {
+      const clave = li.replace(/<[^>]+>/g, '').split(/[:.(;]/)[0].replace(/[«»"¿¡]/g, '').trim().toLowerCase().replace(/^(el|la|los|las) /, '');
+      if(clave && !vistos.has(clave)) vistos.set(clave, li);
+    });
+  }));
+  return '<ul>' + [...vistos.entries()].sort((a, b) => a[0].localeCompare(b[0], 'es')).map(e => e[1]).join('') + '</ul>';
+}
+function fuentesDecisiones(){
+  $('#app').innerHTML = cabeceraObra('obra') + `<div class="prosa">
+    <p class="guia">Lo que vale para toda la obra: de dónde sale el texto y con quién se ha contrastado, y cómo se dice siempre cada palabra que vuelve.</p>
+    <details open><summary>Fuentes</summary><div class="cont">${O.fuentes || FUENTES}</div></details>
+    ${VOZ ? `<details><summary>La voz de Sócrates</summary><div class="cont"><p>Cómo habla Sócrates en la versión de hoy. Las notas remiten aquí cuando un cambio se apoya en su tono o en su manera de hablar.</p>${VOZ}</div></details>` : ''}
+    <details><summary>Decisiones para toda la obra</summary><div class="cont" style="padding-left:0"><p>Cuando una palabra vuelve a lo largo de la obra, se decide una vez y se dice igual en todas las partes. Si más adelante se mejora, cambia en todas.</p>${DECIS}</div></details>
+  </div>`;
+}
+const pagina = s => { const m = /^(\d+)([a-e])$/.exec(s); return m ? +m[1] * 5 + 'abcde'.indexOf(m[2]) : null; };
+function parteDe(ref, termino){
+  const x = pagina(ref); if(x == null) return null;
+  const c = PARTES.filter(p => { const [a, b] = p.paginas.split('-').map(pagina); return a <= x && x <= b; });
+  if(c.length < 2) return c[0] || null;
+  const raiz = termino.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[\s,]+/).find(w => w.length > 3) || '';
+  const tiene = p => (p.v2 || []).concat(p.v3 || []).join(' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(raiz.slice(0, 5));
+  return c.find(tiene) || c[0];
+}
+const sinTildes = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+function paginaGlosario(buscar){
+  const html = glosario().replace(/<strong>([^<]+)<\/strong> \(([^)]*)\)/g, (m, term, refs) =>
+    `<strong>${term}</strong> (${refs.replace(/\b\d+[a-e]\b/g, r => { const p = parteDe(r, term); return p ? `<a href="#/${ID}/leer/${p.n}" title="Parte ${p.n}: ${esc(p.titulo)}">${r}</a>` : r; })})`);
+  $('#app').innerHTML = cabeceraObra('glosario') + `<div class="prosa glosario">
+    <p class="guia">Qué significan los nombres, las cosas y las palabras de la época que salen en la obra, en orden alfabético.${GLOS ? ' El número de cada entrada abre la parte donde sale.' : ''}</p>
+    ${html}
+  </div>`;
+  herramientasGlosario();
+  if(buscar){ const li = [...document.querySelectorAll('.glosario li')].find(l => sinTildes(l.textContent).startsWith(sinTildes(buscar)));
+    if(li){ li.classList.add('señalada'); setTimeout(() => li.scrollIntoView({block: 'center'}), 300); } }
+}
+
+function herramientasGlosario(){
+  const caja = $('.glosario'), lis = [...caja.querySelectorAll('li')]; if(!lis.length) return;
+  const letra = l => sinTildes((l.querySelector('strong') || l).textContent.trim()).charAt(0).toUpperCase();
+  const primeras = {}; lis.forEach(l => { const k = letra(l); if(!primeras[k]){ primeras[k] = l; l.id = 'letra-' + k; } });
+  const h = document.createElement('div'); h.className = 'glos-herr';
+  h.innerHTML = `<input type="search" placeholder="Buscar en el glosario" aria-label="Buscar en el glosario" autocomplete="off">
+    <nav class="letras" aria-label="Ir a la letra">${[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(k => primeras[k] ? `<button type="button" data-letra="${k}">${k}</button>` : `<span>${k}</span>`).join('')}</nav>
+    <p class="nada gris" hidden></p>`;
+  caja.querySelector('.guia').after(h);
+  h.addEventListener('click', e => { const b = e.target.closest('[data-letra]'); if(b) primeras[b.dataset.letra].scrollIntoView({block: 'start'}); });
+  h.querySelector('input').addEventListener('input', e => { const q = sinTildes(e.target.value.trim()); let n = 0;
+    lis.forEach(l => { const ok = !q || sinTildes(l.textContent).includes(q); l.hidden = !ok; n += ok; });
+    const nada = h.querySelector('.nada'); nada.hidden = n > 0; nada.textContent = `Nada con «${e.target.value.trim()}».`; });
+}
+let SUBR = MEM.get('subrayados') || [];
+const guardarSubr = () => MEM.set(clave('subrayados'), SUBR);
+const ETIQ = {get v1(){ return lengua(); }, v2: 'traducción fiel', v3: 'versión de hoy'};
+function pintarSubrayados(n){
+  SUBR.filter(x => x.n === n).forEach((x, s) => { const h = $(`.cortes[data-vista="leer"] .hoja[data-k="${x.k}"]`); if(!h) return;
+    for(const pr of h.querySelectorAll('p')){ const nodos = [], w = document.createTreeWalker(pr, NodeFilter.SHOW_TEXT); let nodo, txt = '';
+      while((nodo = w.nextNode())){ nodos.push([nodo, txt.length]); txt += nodo.data; }
+      const i = txt.indexOf(x.t); if(i < 0) continue; const j = i + x.t.length;
+      nodos.filter(([t, o]) => o < j && o + t.data.length > i && !t.parentElement.closest('mark')).forEach(([t, o]) => {
+        const r = document.createRange(); r.setStart(t, Math.max(0, i - o)); r.setEnd(t, Math.min(t.data.length, j - o));
+        const m = document.createElement('mark'); m.className = 'subr'; m.dataset.s = x.n + '-' + s; r.surroundContents(m); });
+      return; } });
+}
+const TRAMOS = [{t: 'La defensa', d: 'Antes de que vote el jurado', g: [[1, 1, 'Introducción'], [2, 9, 'Las acusaciones de siempre'], [10, 13, 'Frente a Meleto'], [14, 20, 'Su vida y su misión'], [21, 21, 'No suplicará']]},
+  {t: 'La pena', d: 'Tras el veredicto', g: [[22, 25, 'Qué merece']]},
+  {t: 'La despedida', d: 'Tras la condena', g: [[26, 27, 'A los que lo condenaron'], [28, 30, 'A los que lo absolvieron']]}];
+function mapaDiscurso(){
+  const hay = n => PARTES.some(p => p.n === n);
+  return `<section class="mapa" aria-label="El mapa del discurso"><p class="eti">El mapa del discurso</p><div class="mapa-tramos">${TRAMOS.map(T => {
+    const total = T.g.reduce((a, [x, y]) => a + y - x + 1, 0);
+    return `<div class="tramo" style="flex:${total}"><p class="tramo-t">${T.t}</p><p class="tramo-d">${T.d}</p><div class="celdas">${T.g.map(([x, y, nom]) =>
+      `<div class="grupo" data-g="${x}" style="flex:${y - x + 1}" title="${nom}">${Array.from({length: y - x + 1}, (_, i) => x + i).map(n => hay(n)
+        ? `<a class="celda${leida(n)}${n === ACTUAL ? ' aqui' : ''}" href="#/apologia/leer/${n}" aria-label="Parte ${n}: ${esc((PARTES.find(p => p.n === n) || {}).titulo || '')}"></a>` : '<span class="celda"></span>').join('')}
+        </div>`).join('')}</div><p class="leyenda">${T.g.map(([x, y, nom]) => hay(x) ? `<a data-g="${x}" href="#/apologia/leer/${x}"><b>${x === y ? x : x + '–' + y}</b> ${nom}</a>` : `<span><b>${x === y ? x : x + '–' + y}</b> ${nom}</span>`).join('')}</p></div>`; }).join('')}</div></section>`;
+}
+function antesDeEmpezar(){
+  document.title = 'Antes de empezar · Apología de Sócrates';
+  $('#app').innerHTML = cabeceraObra('antes') + `<article class="texto-largo antes-de">
+    <p class="destacado">El juicio en un minuto</p>
+    <p>Atenas, año 399 antes de Cristo. Sócrates tiene setenta años y se ha pasado la vida en la plaza y en las calles haciendo preguntas: qué es la justicia, qué es el valor, si sabemos de verdad lo que creemos saber. Muchos jóvenes lo siguen. Muchos de los que se quedaron sin respuesta no se lo perdonan.</p>
+    <p>Tres ciudadanos, Meleto, Ánito y Licón, lo acusan de no reconocer a los dioses de la ciudad, de traer cosas divinas nuevas y de corromper a los jóvenes. El juicio dura un solo día, ante un jurado de cientos de ciudadanos elegidos por sorteo.</p>
+    <p>Sócrates habla tres veces. Primero se defiende. Después, cuando lo declaran culpable, propone su pena, como mandaba la ley. Y al final, ya condenado a muerte, se despide de los jueces. La <i>Apología</i> es esa defensa tal como la escribió Platón, que estaba en la sala.</p>
+    <p>No suplica ni pide perdón. Defiende que una vida sin examen no merece la pena, y que al hombre bueno no le puede pasar nada malo. Unas semanas después muere en la cárcel.</p>
+    ${mapaDiscurso()}
+    <p class="centro" style="margin-top:var(--e6)"><a class="boton" href="#/apologia/leer/1">Empezar a leer</a></p>
+  </article>`;
+}
+function deCorrido(){
+  document.title = 'De corrido · ' + O.titulo;
+  $('#app').innerHTML = cabeceraObra('corrido') + `<article class="lectura de-corrido">
+    <p class="guia">La versión de hoy, entera y seguida. Para ver el original o la traducción fiel de una parte, ${toca} su número.</p>
+    ${PARTES.map(p => `<section id="corrido-${p.n}"><p class="eti"><a href="#/${ID}/leer/${p.n}">Parte ${p.n}</a> · ${esc(p.titulo)}</p>${parrafos(p.v3)}</section>`).join('')}
+    ${finObra()}
+    ${colofon({n: '1–' + PARTES.length, titulo: 'de corrido'})}
+  </article>`;
+  verGrabado();
+}
+function paginaSubrayados(){
+  document.title = 'Tus subrayados · ' + O.titulo;
+  const lista = [...SUBR].sort((a, b) => a.n - b.n);
+  $('#app').innerHTML = cabeceraObra('subrayados') + `<div class="prosa subrayados"><p class="guia">Las frases que has subrayado, por partes. Solo están en este navegador.</p>
+    ${lista.length ? lista.map(x => `<figure><blockquote>«${esc(x.t)}»</blockquote><figcaption><a href="#/${ID}/leer/${x.n}">Parte ${x.n}${x.k !== 'v3' ? ' · ' + ETIQ[x.k] : ''}</a></figcaption></figure>`).join('') : '<p class="gris">Todavía no has subrayado nada. Selecciona una frase de la versión abierta y ' + toca + ' «Subrayar».</p>'}</div>`;
+}
+function descargar(){
+  const o = O;
+  const hay = LIBRO && o.epub;
+  $('#app').innerHTML = cabeceraObra('descargar') + `<div class="descargas">
+    <span class="ficha">${cubierta(o)}</span>
+    <p class="que-trae">El libro trae la versión de hoy, entera y sin notas, para leerla de corrido, y el glosario al final.</p>
+    ${hay ? `<p class="botones"><a class="boton" href="${o.epub}" download>EPUB</a><a class="boton" href="${o.pdf}" download>PDF</a></p>` : `<p class="gris">El libro se podrá descargar cuando esté revisada toda la obra.</p>`}
+    <p class="nota">EPUB, para el móvil o el lector de libros. PDF, para el ordenador o para imprimir. El griego, la traducción fiel y cada decisión siguen aquí, en la web.</p>
+  </div>`;
+}
+
+let DENTRO = false;
+let VISTA = null, VIENE = null;
+function ruta(){
+  guardarPos();
+  const [, obra, vista, n] = (location.hash.replace(/^#/, '') || '/').split('/');
+  const ob = obraDe(obra);
+  if(ob && !DATOS[ob.id]){ $('#app').innerHTML = '<p class="centro gris" style="padding:var(--e6) 0">Un momento…</p>'; return cargarObra(ob.id).then(ruta, () => noExiste()); }
+  if(ob && ob.id !== ID) ponerObra(ob.id);
+  if(!ob && ID !== 'apologia' && DATOS.apologia) ponerObra('apologia');
+  const seguia = DENTRO; DENTRO = !!ob;
+  VIENE = VISTA; VISTA = ob ? vista : null;
+  document.body.dataset.pagina = obra || 'inicio';
+  window.scrollTo({top: 0, behavior: 'instant'});
+  const seccion = !obra ? '' : obra === 'proyecto' || obra === 'sugerencias' ? 'n-pro' : (obra === 'por-que' || obra === 'sobre-mi') ? 'n-por' : obra === 'apoyar' ? 'n-apo' : 'n-ed';
+  document.querySelectorAll('.sitio nav a').forEach(a => { const s = a.id === seccion; a.classList.toggle('activo', s); s ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+  const titulos = {proyecto:'El proyecto', 'por-que':'Por qué lo hago', apoyar:'Apoyar el proyecto', 'aviso-legal':'Aviso legal y privacidad', sugerencias:'Sugerencias', ...(ob ? {[ob.id]: ob.titulo} : {})};
+  document.title = (titulos[obra] ? titulos[obra] + ' · ' : '') + 'Biblioteca Gervas Goyanes';
+  if(obra === 'obras') return paginaObras();
+  if(obra === 'proyecto') return proyecto();
+  if(obra === 'apoyar') return apoyar();
+  if(obra === 'docentes') return docentes();
+  if(obra === 'aviso-legal') return avisoLegal();
+  if(obra === 'por-que' || obra === 'sobre-mi') return porQue();
+  if(obra === 'sugerencias') return SUGERENCIAS ? sugerencias(vista, n) : proyecto();
+  if(obra === 'autor') return paginaAutor(vista);
+  if(obra === 'obra') return paginaObraPrep(vista);
+  if(!obra) return portada();
+  if(!ob) return noExiste();
+  if(!vista) return entrada();
+  if(!['leer', 'versiones', 'como', 'obra', 'decisiones', 'glosario', 'descargar', 'subrayados', 'antes', 'corrido'].includes(vista) || vista === 'antes' && !O.antes) return noExiste();
+  if(n && conParte(vista) && !PARTES.some(p => p.n == n)) return noExiste();
+  if(n && conParte(vista)) ACTUAL = Number(n);
+  if(vista === 'subrayados') return paginaSubrayados();
+  if(vista === 'antes') return antesDeEmpezar();
+  if(vista === 'corrido') return deCorrido();
+  if(conNotas(vista) && !NOTAS){ $('#app').innerHTML = cabeceraObra(vista) + '<p class="centro gris" style="padding:var(--e6) 0">Un momento…</p>'; return; }
+  ({leer: versiones, versiones, como, obra: fuentesDecisiones, decisiones: fuentesDecisiones, glosario: paginaGlosario, descargar}[vista] || versiones)(conParte(vista || 'leer') ? ACTUAL : vista === 'glosario' ? n : undefined);
+  const fila = $('nav.obra'), act = $('nav.obra a.activo');
+  if(fila && act && fila.scrollWidth > fila.clientWidth) fila.scrollLeft = act.offsetLeft - (fila.clientWidth - act.offsetWidth) / 2;
+  const ancla = [$('nav.obra'), $('.barra')].find(x => x && x.offsetParent);
+  if((seguia || SALTAR) && ancla) window.scrollTo({top: ancla.offsetTop, behavior: 'instant'});
+  if(SALTAR && vista === 'leer'){ const m = MEM.get(clave('lectura')), a = $('article.parte');
+    if(m && m.n === ACTUAL && m.y > .02 && a) window.scrollTo({top: a.getBoundingClientRect().top + scrollY + m.y * a.offsetHeight - innerHeight * .15, behavior: 'instant'}); }
+  SALTAR = false;
+  pintarAjustes();
+  verGrabado();
+}
+const VER = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visto'); VER.unobserve(e.target); } }), {threshold: .6}) : null;
+const verGrabado = () => { const g = $('.grabado-fin'); if(g) VER ? VER.observe(g) : g.classList.add('visto'); };
+
+let NOTAS = false;
+const conNotas = v => v === 'como' || v === 'glosario';
+function ponerObra(id){
+  const d = DATOS[id]; ID = id; O = obraDe(id);
+  PARTES = d.partes; DECIS = d.dec.html; GLOS = d.dec.glosario || ''; VOZ = d.dec.voz || ''; NOTAS = d.notas; INDICE_GLOS = null;
+  LEIDAS = new Set(MEM.get(clave('leidas')) || []); SUBR = MEM.get(clave('subrayados')) || [];
+  const m = MEM.get(clave('lectura')); ABIERTO.leer = m && 'v' in m ? m.v : undefined; delete ABIERTO.como;
+  if(!PARTES.some(p => p.n === ACTUAL)) ACTUAL = PARTES.length ? PARTES[0].n : 1;
+}
+function cargarObra(id){
+  const dec = id === 'apologia' ? 'data/decisiones.json' : `data/${id}_decisiones.json`;
+  return Promise.all([fetch(`data/${id}_lectura.json`).then(r => r.json()), fetch(dec).then(r => r.json())]).then(([partes, d]) => {
+    DATOS[id] = {partes, dec: d, notas: false};
+    if(!O) ponerObra(id);
+    fetch(`data/${id}.json`).then(r => r.json()).then(t => {
+      t.forEach(x => { const p = DATOS[id].partes.find(y => y.n === x.n); if(p){ p.secciones = x.secciones; p.lote = x.lote; p.lote_en = x.lote_en; } });
+      DATOS[id].notas = true;
+      if(ID === id){ NOTAS = true; INDICE_GLOS = null; const [, o, v] = (location.hash.replace(/^#/, '') || '/').split('/'); if(o === id && conNotas(v)) ruta(); }
+    });
+  });
+}
+cargarObra('apologia').then(() => {
+  const dec = DATOS.apologia.dec;
+  if(dec.pie) $('#licencia').innerHTML = esc(dec.pie).replace(/CC BY-NC-(SA|ND) 4\.0/, m => `<a href="${dec.licencia_url}" rel="license">${m}</a>`);
+  ruta();
+  const imgs = autoresVisibles().concat(autoresProximos()).filter(a => a.foto).flatMap(a => refVisible(a) ? [a.foto, a.ref] : [a.foto]).concat(OBRAS.concat(PROXIMAS).map(o => o.cubierta).filter(Boolean), ['retratos/carlos.webp']);
+  (window.requestIdleCallback || (f => setTimeout(f, 300)))(() => imgs.forEach(u => { const i = new Image(); i.src = u; if(i.decode) i.decode().catch(() => {}); }));
+}).catch(() => { $('#app').innerHTML = '<p class="centro gris" style="padding:var(--e8) 0">No se han podido cargar los textos.</p>'; });
+addEventListener('hashchange', ruta);
+for(const [ev, on] of [['mouseover', true], ['mouseout', false]]) addEventListener(ev, e => {
+  const el = e.target.closest && e.target.closest('.leyenda a[data-g], .grupo[data-g]'); if(!el) return;
+  const t = el.closest('.tramo'); t.querySelectorAll(`[data-g="${el.dataset.g}"]`).forEach(x => x.classList.toggle('luz', on)); });
+addEventListener('click', e => { if(e.target.closest('.ir-seguir')) SALTAR = true; });
+const capa = abrir => { const c = $('#capa-indice'), b = $('.abrir-indice'); if(!c) return;
+  c.hidden = !abrir; b.setAttribute('aria-expanded', abrir); document.body.style.overflow = abrir ? 'hidden' : '';
+  if(abrir){ const a = c.querySelector('.capa-partes a.activo'); if(a) a.scrollIntoView({block: 'center'}); c.querySelector('.cerrar-indice').focus(); } };
+addEventListener('click', e => {
+  if(e.target.closest('.abrir-indice')) capa(true);
+  else if(e.target.closest('.cerrar-indice')) capa(false);
+  else if(e.target.closest('.capa a')){ const a = e.target.closest('.capa a'); if(a.getAttribute('href') === location.hash) capa(false); }
+});
+addEventListener('keydown', e => { if(e.key === 'Escape' && $('#capa-indice') && !$('#capa-indice').hidden){ capa(false); $('.abrir-indice').focus(); } });
+const cabeza = $('.sitio'), boton = $('.sitio .menu');
+const menu = abrir => { cabeza.classList.toggle('abierto', abrir); boton.setAttribute('aria-expanded', abrir); boton.textContent = abrir ? 'Cerrar' : 'Menú'; document.body.style.overflow = abrir ? 'hidden' : ''; };
+boton.addEventListener('click', () => menu(!cabeza.classList.contains('abierto')));
+addEventListener('keydown', e => { if(e.key === 'Escape' && cabeza.classList.contains('abierto')){ menu(false); boton.focus(); } });
+addEventListener('hashchange', () => menu(false));
+$('#secciones').addEventListener('click', e => { const a = e.target.closest('a'); if(a && a.getAttribute('href') === location.hash) menu(false); });
+addEventListener('input', e => { const r = e.target.closest('.comparar input'); if(r) r.parentNode.style.setProperty('--x', r.value + '%'); });
+const medir = () => document.querySelectorAll('.elegir').forEach(sel => {
+  const m = document.createElement('span'), cs = getComputedStyle(sel);
+  m.style.cssText = `position:absolute;visibility:hidden;white-space:nowrap;font-family:${cs.fontFamily};font-size:${cs.fontSize};letter-spacing:${cs.letterSpacing};text-transform:${cs.textTransform}`;
+  m.textContent = sel.options[sel.selectedIndex].text; document.body.append(m);
+  sel.style.width = (m.getBoundingClientRect().width + parseFloat(cs.paddingRight) + parseFloat(cs.paddingLeft) + 2) + 'px'; m.remove();
+});
+new MutationObserver(medir).observe($('#app'), {childList: true});
+if(document.fonts) document.fonts.ready.then(medir);
+addEventListener('change', e => { if(e.target.matches('.elegir')) medir(); });
+addEventListener('change', e => {
+  if(e.target.matches('.pest-movil') && PEST.some(([k]) => k === e.target.value)) location.hash = enlacePest(e.target.value);
+  if(e.target.matches('.ver-movil')) { const b = document.querySelector(`.versiones button[data-v="${['v1', 'v2', 'v3'].includes(e.target.value) ? e.target.value : 'v3'}"]`); if(b) b.click(); }
+});
+addEventListener('change', e => { const s = e.target.closest('.indice select'); if(s && ['leer', 'versiones', 'como'].includes(s.dataset.vista)) location.hash = '#/' + ID + '/' + s.dataset.vista + '/' + Number(s.value); });
+addEventListener('submit', e => { const f = e.target.closest('form.sug'); if(f){ e.preventDefault(); f.querySelector('.hecho').hidden = false; } });
+
+let _pend = false;
+const progreso = () => { _pend = false; const a = $('article.parte'), r = document.documentElement;
+  if(!a){ r.style.removeProperty('--p'); return; }
+  const top = a.getBoundingClientRect().top + scrollY, h = a.offsetHeight - innerHeight * .6;
+  const q = Math.max(0, Math.min(1, (scrollY - top + innerHeight * .4) / Math.max(1, h))); r.style.setProperty('--p', q.toFixed(4));
+  if(q > .92 && $('.cortes[data-vista="leer"]') && !LEIDAS.has(ACTUAL)){ LEIDAS.add(ACTUAL); MEM.set(clave('leidas'), [...LEIDAS]);
+    document.querySelectorAll(`a[data-n="${ACTUAL}"]`).forEach(x => x.classList.add('leida')); } };
+addEventListener('scroll', () => { if(!_pend){ _pend = true; requestAnimationFrame(progreso); } }, {passive: true});
+addEventListener('hashchange', () => requestAnimationFrame(progreso));
+const escala = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--escala')) || 1;
+const temaActual = () => document.documentElement.dataset.tema === 'noche' ? 'noche' : 'dia';
+const pintarAjustes = () => { const t = temaActual();
+  document.querySelectorAll('.ajustes [data-t]').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
+  document.querySelectorAll('.ajustes input').forEach(r => r.value = escala());
+  const b = $('#tema'); if(b){ const n = t === 'noche', l = n ? 'Leer de día' : 'Leer de noche'; b.setAttribute('aria-label', l); b.title = l;
+    b.innerHTML = n ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.55 1.55M17.15 17.15l1.55 1.55M5.3 18.7l1.55-1.55M17.15 6.85l1.55-1.55"/></svg>'
+                    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg>'; } };
+const ponerTema = t => { document.documentElement.dataset.tema = t; MEM.set('tema', t); pintarAjustes(); };
+addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  if(b.dataset.t) ponerTema(b.dataset.t);
+  else if(b.id === 'tema') ponerTema(temaActual() === 'noche' ? 'dia' : 'noche');
+  else if(b.classList.contains('compartir')) compartir(b);
+});
+addEventListener('input', e => { if(e.target.matches('.ajustes input')) document.documentElement.style.setProperty('--escala', e.target.value); });
+addEventListener('change', e => { if(e.target.matches('.ajustes input')) MEM.set('escala', Number(e.target.value)); });
+pintarAjustes();
+function compartir(b){
+  const url = enlaceParte(b.dataset.n), p = PARTES.find(x => x.n == b.dataset.n);
+  const listo = t => { const o = b.textContent; b.textContent = t; b.disabled = true; setTimeout(() => { b.textContent = o; b.disabled = false; }, 1800); };
+  if(navigator.share && matchMedia('(pointer: coarse)').matches) return navigator.share({title: O.titulo + ' · ' + (p ? p.titulo : ''), url}).catch(() => {});
+  (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => listo('Enlace copiado'), () => listo('No se ha podido copiar'));
+}
+addEventListener('keydown', e => {
+  if(e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest('input,select,textarea,[contenteditable]')) return;
+  const [, o, v] = (location.hash.replace(/^#/, '') || '/').split('/'); if(o !== ID || !(v === 'leer' || v === 'como')) return;
+  if(e.key === 'ArrowLeft' || e.key === 'ArrowRight'){ const i = PARTES.findIndex(x => x.n === ACTUAL), q = PARTES[i + (e.key === 'ArrowRight' ? 1 : -1)];
+    if(q){ e.preventDefault(); location.hash = '#/' + ID + '/' + v + '/' + q.n; } }
+  const T = $('.cortes'); if(!T) return; const ks = [...T.querySelectorAll('.hoja')].map(c => c.dataset.k), k = ks[Number(e.key) - 1];
+  if(k){ e.preventDefault(); abrirCorte(k === ABIERTO[T.dataset.vista] ? null : k, true, T); }
+});
+
+const BARRA = document.createElement('div'); BARRA.className = 'acciones'; BARRA.hidden = true; document.body.append(BARRA);
+let _ct, SEL = null;
+const enlaceParte = n => PUBLICO ? location.href.split('#')[0].replace(/[^/]*$/, '') + ID + '/' + n + '/' : location.href.split('#')[0] + '#/' + ID + '/leer/' + n;
+const limpio = t => t.replace(/\u2060/g, '').replace(ID === 'apologia' ? /\s?\b\d{1,3}[a-e]\b\s?/g : /\s?\b1[2-3]\d\b\s?(?=\S)/g, ' ').replace(/\s+/g, ' ').trim();
+const ponerBarra = (r, botones) => { BARRA.innerHTML = botones.map(([k, t]) => `<button type="button" data-a="${k}">${t}</button>`).join('');
+  BARRA.hidden = false; BARRA.style.top = (scrollY + r.bottom + 13) + 'px';
+  BARRA.style.left = Math.max(8, Math.min(innerWidth - BARRA.offsetWidth - 8, r.left + r.width / 2 - BARRA.offsetWidth / 2)) + 'px'; };
+document.addEventListener('selectionchange', () => { clearTimeout(_ct); _ct = setTimeout(() => {
+  const s = getSelection(), crudo = s.toString(), nodo = s.rangeCount ? s.getRangeAt(0).commonAncestorContainer : null;
+  const h = nodo && (nodo.nodeType === 1 ? nodo : nodo.parentElement).closest('.cortes .hoja');
+  if(!h || crudo.trim().length < 12 || h.closest('.cortes').dataset.vista !== 'leer'){ if(!BARRA._fija) BARRA.hidden = true; return; }
+  const unP = (nodo.nodeType === 1 ? nodo : nodo.parentElement).closest('p');
+  SEL = {t: limpio(crudo), crudo: unP ? crudo : null, k: h.dataset.k}; BARRA._fija = false;
+  ponerBarra(s.getRangeAt(0).getBoundingClientRect(), (SEL.crudo ? [['subrayar', 'Subrayar']] : []).concat([['citar', 'Citar'], ['lamina', 'Imagen']])); }, 250); });
+BARRA.addEventListener('pointerdown', e => e.preventDefault());
+const aviso = t => { BARRA.innerHTML = `<button type="button" disabled>${t}</button>`; setTimeout(() => { BARRA.hidden = true; }, 1400); };
+BARRA.addEventListener('click', e => { const a = e.target.closest('[data-a]'); if(!a) return;
+  if(a.dataset.a === 'subrayar'){ SUBR.push({n: ACTUAL, k: SEL.k, t: SEL.crudo}); guardarSubr(); getSelection().removeAllRanges(); pintarSubrayados(ACTUAL); aviso('Subrayado'); }
+  else if(a.dataset.a === 'quitar'){ const i = SUBR.findIndex(x => x.n === ACTUAL && x.k === SEL.k && x.t === SEL.crudo); if(i >= 0){ SUBR.splice(i, 1); guardarSubr(); }
+    document.querySelectorAll(`mark.subr[data-s="${SEL.mark.dataset.s}"]`).forEach(m => m.replaceWith(...m.childNodes)); aviso('Quitado'); }
+  else if(a.dataset.a === 'lamina'){ BARRA.innerHTML = '<button type="button" disabled>Preparando…</button>'; BARRA._fija = true;
+    lamina(SEL.t, ACTUAL, SEL.k).then(r => { BARRA._fija = false; r === 'hecho' ? aviso('Imagen lista') : (BARRA.hidden = true); }, () => { BARRA._fija = false; aviso('No se ha podido hacer'); }); }
+  else if(a.dataset.a === 'citar'){ const txt = `«${SEL.t}»\n— ${autorDe(O).nombre}, ${O.titulo}, parte ${ACTUAL}${SEL.k !== 'v3' ? ' (' + ETIQ[SEL.k] + ')' : ''}\n${enlaceParte(ACTUAL)}`;
+    if(navigator.share && matchMedia('(pointer: coarse)').matches) return navigator.share({text: txt}).then(() => { BARRA.hidden = true; }, () => {});
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => aviso('Cita copiada'), () => aviso('No se ha podido copiar')); } });
+const cargarImg = src => new Promise((ok, mal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = mal; i.src = src; });
+async function lamina(texto, n, k){
+  texto = texto.charAt(0).toUpperCase() + texto.slice(1);
+  const W = 1080, H = 1920, M = 144, F = 'Pagella, Griego, serif', PAPEL = '#f6f1e6', TINTA = '#26221c', GRIS = '#7a7163';
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  await Promise.all(['italic 55px Pagella', '55px Pagella', 'italic 55px Griego', '55px Griego'].map(f => document.fonts.load(f).catch(() => {})));
+  x.fillStyle = PAPEL; x.fillRect(0, 0, W, H); x.textAlign = 'center';
+  const g = O.grabado;
+  if(g){ const im = await cargarImg(g.src), e = Math.min(144 / im.width, 144 / im.height);
+    x.drawImage(im, (W - im.width * e) / 2, Math.round(H / 1.618 ** 3) - im.height * e / 2, im.width * e, im.height * e); }
+  const versales = (t, y, tam, color) => { x.font = `${tam}px ${F}`; x.fillStyle = color; x.textAlign = 'left';
+    const L = [...t.toUpperCase()], ex = tam * .3, ancho = L.reduce((s, l) => s + x.measureText(l).width + ex, -ex);
+    let px = (W - ancho) / 2; for(const l of L){ x.fillText(l, px, y); px += x.measureText(l).width + ex; } x.textAlign = 'center'; };
+  const partir = tam => { x.font = `italic ${tam}px ${F}`; const L = []; let lin = '';
+    for(const pal of `«${texto}»`.split(/\s+/)){ const prueba = lin ? lin + ' ' + pal : pal;
+      if(lin && x.measureText(prueba).width > W - 2 * M){ L.push(lin); lin = pal; } else lin = prueba; }
+    if(lin) L.push(lin);
+    if(L.length > 1 && L[L.length - 1].length < 8){ const ant = L[L.length - 2].split(' '); if(ant.length > 2) { L[L.length - 1] = ant.pop() + ' ' + L[L.length - 1]; L[L.length - 2] = ant.join(' '); } }
+    return L; };
+  let tam = 55, lineas = partir(tam);
+  while(tam > 34 && lineas.length * tam * 1.5 > 760) lineas = partir(tam -= 1);
+  if(lineas.length * tam * 1.5 > 760){ lineas = lineas.slice(0, Math.floor(760 / (tam * 1.5))); lineas[lineas.length - 1] = lineas[lineas.length - 1].replace(/\s*\S*$/, ' […]»'); }
+  const alto = lineas.length * tam * 1.5, arriba = H / 2 - alto / 2;
+  x.font = `italic ${tam}px ${F}`; x.fillStyle = TINTA;
+  lineas.forEach((l, i) => x.fillText(l, W / 2, arriba + tam * 1.1 + i * tam * 1.5));
+  versales(autorDe(O).nombre, arriba + alto + 89, 27, GRIS);
+  x.font = `italic 34px ${F}`; x.fillStyle = TINTA; x.fillText(O.titulo, W / 2, arriba + alto + 89 + 55);
+  x.font = `27px ${F}`; x.fillStyle = GRIS; x.fillText(`Parte ${n}${k !== 'v3' ? ' · ' + ETIQ[k] : ''}`, W / 2, arriba + alto + 89 + 55 + 47);
+  versales('Biblioteca Gervas Goyanes', H - M - 47, 24, GRIS);
+  x.font = `24px ${F}`; x.fillStyle = GRIS; x.fillText('gervasgoyanes.com/biblioteca', W / 2, H - M);
+  const blob = await new Promise(ok => c.toBlob(ok, 'image/png'));
+  const archivo = new File([blob], `${ID}-parte-${n}.png`, {type: 'image/png'});
+  if(navigator.canShare && navigator.canShare({files: [archivo]}) && matchMedia('(pointer: coarse)').matches){
+    try { await navigator.share({files: [archivo]}); return 'hecho'; } catch(e){ return 'cancelado'; } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = archivo.name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000); return 'hecho';
+}
+let INDICE_GLOS = null;
+function indiceGlosario(){
+  if(INDICE_GLOS) return INDICE_GLOS;
+  const caja = document.createElement('div'); caja.innerHTML = glosario(); INDICE_GLOS = [];
+  caja.querySelectorAll('li').forEach(li => { const st = li.querySelector('strong'); if(!st) return;
+    const termino = st.textContent.trim(), def = li.innerHTML.replace(/^[\s\S]*?<\/strong>\s*(\([^)]*\))?\s*:?\s*/, '').replace(/<\/?p>/g, '');
+    const formas = new Set(termino.split(/,\s*/).filter(f => f.length > 2));
+    const nombre = termino.match(/^([A-ZÁÉÍÓÚÑ][\wáéíóúñü]{3,}) (de|hijo de) [A-ZÁÉÍÓÚÑ]/); if(nombre && !/^Hijos?$/.test(nombre[1])) formas.add(nombre[1]);
+    INDICE_GLOS.push({termino, def, formas: [...formas].sort((a, b) => b.length - a.length)}); });
+  return INDICE_GLOS;
+}
+function marcarGlosario(){
+  const h = $('.cortes[data-vista="leer"] .hoja[data-k="v3"]'); if(!h) return;
+  const textos = () => { const w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT, {acceptNode: t => t.parentElement.closest('mark, .gl, a, sup') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT}); const r = []; while(w.nextNode()) r.push(w.currentNode); return r; };
+  indiceGlosario().forEach((e, i) => {
+    for(const forma of e.formas){
+      const re = new RegExp(`(^|[^\\p{L}])(${forma.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?![\\p{L}])`, 'iu');
+      const t = textos().find(t => re.test(t.data)); if(!t) continue;
+      const m = re.exec(t.data), ini = m.index + m[1].length, fin = ini + m[2].length;
+      const r = document.createRange(); r.setStart(t, ini); r.setEnd(t, fin);
+      const sp = document.createElement('span'); sp.className = 'gl'; sp.dataset.g = i; sp.setAttribute('role', 'button'); sp.tabIndex = 0; r.surroundContents(sp);
+      break; } });
+}
+const TARJETA = document.createElement('div'); TARJETA.className = 'tarjeta-glos'; TARJETA.hidden = true; TARJETA.setAttribute('role', 'dialog'); document.body.append(TARJETA);
+const abrirGlos = sp => { const e = indiceGlosario()[sp.dataset.g]; if(!e) return;
+  TARJETA.innerHTML = `<p><strong>${esc(e.termino)}</strong>: ${e.def}</p>`; TARJETA.hidden = false;
+  const r = sp.getBoundingClientRect(), w = Math.min(377, innerWidth - 26);
+  TARJETA.style.width = w + 'px'; TARJETA.style.left = Math.max(13, Math.min(innerWidth - w - 13, r.left + r.width / 2 - w / 2)) + 'px';
+  TARJETA.style.top = (scrollY + r.bottom + 8) + 'px'; TARJETA._y = scrollY; };
+addEventListener('scroll', () => { if(!TARJETA.hidden && Math.abs(scrollY - TARJETA._y) > 13) TARJETA.hidden = true; }, {passive: true});
+TARJETA.addEventListener('click', () => { TARJETA.hidden = true; });
+addEventListener('click', e => { const sp = e.target.closest('.gl');
+  if(sp && sp.closest('.hoja.abierta') && !String(getSelection()).trim()){ e.stopImmediatePropagation(); return abrirGlos(sp); }
+  if(!TARJETA.hidden && !e.target.closest('.tarjeta-glos')){ TARJETA.hidden = true; if(e.target.closest('.hojas')) e.stopImmediatePropagation(); } }, true);
+addEventListener('keydown', e => { if(e.key === 'Escape') TARJETA.hidden = true; if((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('gl')){ e.preventDefault(); abrirGlos(e.target); } });
+addEventListener('hashchange', () => { TARJETA.hidden = true; });
+addEventListener('click', e => { const m = e.target.closest('mark.subr'); if(!m || String(getSelection()).trim()) return;
+  const todos = [...document.querySelectorAll(`mark.subr[data-s="${m.dataset.s}"]`)];
+  e.stopImmediatePropagation(); SEL = {mark: m, crudo: todos.map(x => x.textContent).join(''), k: m.closest('.hoja').dataset.k}; BARRA._fija = true;
+  ponerBarra(m.getBoundingClientRect(), [['quitar', 'Quitar subrayado']]); }, true);
+addEventListener('hashchange', () => { BARRA.hidden = true; });
+document.addEventListener('pointerdown', e => { if(BARRA._fija && !e.target.closest('.acciones, mark.subr')){ BARRA._fija = false; BARRA.hidden = true; } });
+{ const h = new Date().getHours(), t = $('#tema'); if(t && (h >= 22 || h < 6) && temaActual() === 'dia') t.classList.add('insinua'); }
+if(PUBLICO && 'serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+</script>
+</body>
+</html>
